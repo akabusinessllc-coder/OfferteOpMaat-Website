@@ -6,6 +6,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="manifest" href="/admin/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="OOM Admin">
+<meta name="theme-color" content="#0d111c">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap">
@@ -142,7 +148,7 @@ header.top { display: flex; align-items: center; justify-content: space-between;
 <div class="wrap">
   <header class="top">
     <div class="brand"><h1>Offertes<b>Op</b>Maat</h1><span>Admin</span></div>
-    <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="btnUit" type="button" hidden>Uitloggen</button><button class="btn pri" id="btnNieuw" type="button" disabled hidden>+ Nieuwe klant</button></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="btnPush" type="button" hidden>🔔 Meldingen aanzetten</button><button class="btn" id="btnUit" type="button" hidden>Uitloggen</button><button class="btn pri" id="btnNieuw" type="button" disabled hidden>+ Nieuwe klant</button></div>
   </header>
 
   <form class="login" id="login" hidden novalidate>
@@ -409,15 +415,50 @@ async function laad() {
   klanten = (kr.data || []).map(r => ({ id: r.id, ...r.data }));
   apps = Object.fromEntries((ar.data || []).map(a => [a.slug, a.sleutel]));
   geladen = true; render();
+  const h = decodeURIComponent(location.hash.slice(1));
+  if (h && klant(h)) { history.replaceState(null, '', location.pathname); openPaneel(h) }
 }
+window.addEventListener('hashchange', () => { const h = decodeURIComponent(location.hash.slice(1)); if (h && geladen) laad().catch(() => {}) });
+
+// ---------- pushmeldingen bij nieuwe aanvragen ----------
+const PUSH_URL = 'https://sanqgqjfolygzzejbvhq.supabase.co/functions/v1/push';
+const pushKan = () => 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
+const b64 = s => { const p = '='.repeat((4 - s.length % 4) % 4), r = atob((s + p).replace(/-/g, '+').replace(/_/g, '/')); return Uint8Array.from(r, c => c.charCodeAt(0)) };
+async function pushStatus() {
+  const b = $('#btnPush'); if (!b) return;
+  const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+  if (!pushKan()) { b.hidden = !/iPhone|iPad/.test(navigator.userAgent) || standalone; b.textContent = '🔔 Meldingen: zet eerst op beginscherm'; b.dataset.ios = '1'; return }
+  b.hidden = false;
+  const reg = await navigator.serviceWorker.register('/admin/sw.js', { scope: '/admin/' });
+  const sub = await reg.pushManager.getSubscription();
+  if (sub && Notification.permission === 'granted') { b.textContent = '🔔 Meldingen staan aan'; b.dataset.aan = '1'; sb.rpc('admin_push_abonneer', { p: sub.toJSON(), p_apparaat: navigator.userAgent.slice(0, 120) }) }
+  else { b.textContent = '🔔 Meldingen aanzetten'; delete b.dataset.aan }
+}
+async function pushAan() {
+  const b = $('#btnPush');
+  if (b.dataset.ios) { toast('Tik op Delen → "Zet op beginscherm" en open het dashboard daarvandaan'); return }
+  if (b.dataset.aan) { toast('Meldingen staan al aan op dit apparaat'); return }
+  const p = await Notification.requestPermission();
+  if (p !== 'granted') { toast('Meldingen zijn geweigerd. Zet ze aan in de instellingen van je browser.'); return }
+  try {
+    const reg = await navigator.serviceWorker.register('/admin/sw.js', { scope: '/admin/' }); await navigator.serviceWorker.ready;
+    const k = await fetch(PUSH_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ actie: 'sleutel' }) }).then(r => r.json());
+    const sub = (await reg.pushManager.getSubscription()) || await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64(k.publicKey) });
+    const r = await sb.rpc('admin_push_abonneer', { p: sub.toJSON(), p_apparaat: navigator.userAgent.slice(0, 120) });
+    if (r.error) throw r.error;
+    toast('Meldingen staan aan op dit apparaat'); pushStatus();
+  } catch { toast('Aanzetten lukte niet. Probeer het opnieuw.') }
+}
+document.addEventListener('click', e => { if (e.target.closest('#btnPush')) pushAan() });
 async function naInloggen() {
   const ok = await sb.rpc('is_admin');
   if (ok.error || !ok.data) { await sb.auth.signOut(); toonLogin('Dit account heeft geen toegang tot het admin-dashboard.'); return }
   $('#login').hidden = true; $('#main').hidden = false; $('#btnUit').hidden = false;
   magSchrijven = true; $('#btnNieuw').disabled = false; $('#btnNieuw').hidden = false;
   try { await laad() } catch { $('#note').textContent = 'Het klantenbestand kon niet worden geladen. Ververs de pagina.' }
+  pushStatus().catch(() => {});
 }
-function toonLogin(fout) { $('#main').hidden = true; $('#btnUit').hidden = true; $('#btnNieuw').disabled = true; $('#btnNieuw').hidden = true; $('#login').hidden = false; $('#lgFout').textContent = fout || ''; setTimeout(() => $('#lgNaam').focus(), 30) }
+function toonLogin(fout) { $('#main').hidden = true; $('#btnUit').hidden = true; $('#btnPush').hidden = true; $('#btnNieuw').disabled = true; $('#btnNieuw').hidden = true; $('#login').hidden = false; $('#lgFout').textContent = fout || ''; setTimeout(() => $('#lgNaam').focus(), 30) }
 $('#login').addEventListener('submit', async e => {
   e.preventDefault();
   let naam = $('#lgNaam').value.trim(); const pw = $('#lgPw').value;
