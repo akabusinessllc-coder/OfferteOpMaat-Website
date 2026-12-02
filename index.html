@@ -332,6 +332,7 @@
   a:hover { color: var(--ac2); }
   @keyframes omPop { 0% { transform: scale(0.6); opacity: 0 } 60% { transform: scale(1.08); opacity: 1 } 100% { transform: scale(1) } }
   @keyframes omDraw { to { stroke-dashoffset: 0 } }
+  @keyframes omLaad { from { transform: scaleX(0) } to { transform: scaleX(1) } }
   @keyframes omFade { from { opacity: 0; transform: translateY(8px) } to { opacity: 1; transform: none } }
   input, textarea, button { font: inherit; color: inherit; }
 </style>
@@ -565,13 +566,9 @@
     </form>
     </sc-if>
     <sc-if value="{{ verzonden }}" hint-placeholder-val="{{ false }}">
-      <div style="display: grid; place-items: center; align-content: center; gap: 18px; min-height: 380px; text-align: center">
-        <svg width="96" height="96" sc-camel-view-box="0 0 88 88" style="animation: omPop 0.5s cubic-bezier(.2,.8,.3,1.2) both">
-          <circle cx="44" cy="44" r="42" fill="oklch(0.62 0.19 255)"></circle>
-          <path d="M26 45 L39 58 L63 32" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="60" stroke-dashoffset="60" style="animation: omDraw 0.45s 0.35s ease-out forwards"></path>
-        </svg>
-        <p style="margin: 0; font-family: Manrope, sans-serif; font-weight: 700; font-size: 24px; letter-spacing: -0.02em; animation: omFade 0.4s 0.6s both">Je aanvraag is verzonden</p>
-        <p style="margin: 0; font-size: 15px; color: oklch(0.78 0.015 260); animation: omFade 0.4s 0.7s both">Binnen 1 werkdag hoor je van ons.</p>
+      <div style="display: grid; place-items: center; align-content: center; gap: 20px; min-height: 380px; text-align: center">
+        <p style="margin: 0; font-family: Manrope, sans-serif; font-weight: 700; font-size: 20px; letter-spacing: -0.02em; animation: omFade 0.3s both">Aanvraag versturen…</p>
+        <div style="width: 240px; max-width: 80%; height: 6px; border-radius: 999px; background: oklch(1 0 0 / 0.1); overflow: hidden"><div style="height: 100%; width: 100%; border-radius: 999px; background: oklch(0.62 0.19 255); box-shadow: 0 0 14px oklch(0.62 0.19 255 / 0.7); transform-origin: left; animation: omLaad 1.15s cubic-bezier(.45,0,.2,1) both"></div></div>
       </div>
     </sc-if>
   </section>
@@ -598,14 +595,11 @@
           </form>
         </sc-if>
         <sc-if value="{{ modalVerzonden }}" hint-placeholder-val="{{ false }}">
-          <div style="display: grid; justify-items: center; gap: 18px; padding: 24px 0 12px; text-align: center">
-            <svg width="88" height="88" sc-camel-view-box="0 0 88 88" style="animation: omPop 0.5s cubic-bezier(.2,.8,.3,1.2) both">
-              <circle cx="44" cy="44" r="42" fill="oklch(0.62 0.19 255)"></circle>
-              <path d="M26 45 L39 58 L63 32" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="60" stroke-dashoffset="60" style="animation: omDraw 0.45s 0.35s ease-out forwards"></path>
-            </svg>
-            <p style="margin: 0; font-family: Manrope, sans-serif; font-weight: 700; font-size: 24px; letter-spacing: -0.02em; animation: omFade 0.4s 0.6s both">Je aanvraag is verzonden</p>
-          </div>
-        </sc-if>
+      <div style="display: grid; place-items: center; align-content: center; gap: 20px; padding: 40px 0 28px; text-align: center">
+        <p style="margin: 0; font-family: Manrope, sans-serif; font-weight: 700; font-size: 20px; letter-spacing: -0.02em; animation: omFade 0.3s both">Aanvraag versturen…</p>
+        <div style="width: 240px; max-width: 80%; height: 6px; border-radius: 999px; background: oklch(1 0 0 / 0.1); overflow: hidden"><div style="height: 100%; width: 100%; border-radius: 999px; background: oklch(0.62 0.19 255); box-shadow: 0 0 14px oklch(0.62 0.19 255 / 0.7); transform-origin: left; animation: omLaad 1.15s cubic-bezier(.45,0,.2,1) both"></div></div>
+      </div>
+    </sc-if>
       </div>
     </div>
   </sc-if>
@@ -634,7 +628,6 @@ class Component extends DCLogic {
   }
 
   async verstuurNaarMail(data, onderwerp) {
-    try { fetch("https://ntfy.sh/", { method: "POST", keepalive: true, body: JSON.stringify({ topic: "ofm-aanvragen-096f2cf068", title: "Nieuwe aanvraag!", message: ((data.naam || "") + (data.bedrijf ? " · " + data.bedrijf : "")).trim() || "Via offertesopmaat.com", tags: ["tada"], priority: 4 }) }).catch(() => {}); } catch (e) {}
     const r = await fetch("https://formsubmit.co/ajax/75adb5944910fdf7381301018212e458", {
       method: "POST",
       keepalive: true,
@@ -745,7 +738,7 @@ class Component extends DCLogic {
       })),
       knopTekst: this.state.verzonden ? "Verstuurd" : this.state.bezig ? "Bezig met versturen..." : "Stuur mijn aanvraag",
       statusTekst: this.state.verzonden ? "Binnen 1 werkdag hoor je van ons wat er beter kan." : this.state.ontbreekt ? "Vul in elk geval je naam en een geldig e-mailadres in." : this.state.fout ? "Versturen is niet gelukt. Probeer het opnieuw of mail naar info@offertesopmaat.com." : "Antwoord binnen 1 werkdag · gratis · geen verplichtingen.",
-      onSubmit: (e) => { e.preventDefault(); if (this.state.bezig || this.state.verzonden) return; const d = Object.fromEntries(new FormData(e.target).entries()); if (!(d.naam || "").trim() || !/^\S+@\S+\.\S+$/.test((d.email || "").trim())) { this.setState({ ontbreekt: true }); return; } this.setState({ verzonden: true, fout: false, ontbreekt: false }); Promise.race([this.verstuurNaarMail(d, "Nieuwe aanvraag via website: " + (d.naam || "")), new Promise(r => setTimeout(r, 1200))]).then(() => { location.href = "/bedankt/"; }).catch(() => this.setState({ verzonden: false, fout: true })); },
+      onSubmit: (e) => { e.preventDefault(); if (this.state.bezig || this.state.verzonden) return; const d = Object.fromEntries(new FormData(e.target).entries()); if (!(d.naam || "").trim() || !/^\S+@\S+\.\S+$/.test((d.email || "").trim())) { this.setState({ ontbreekt: true }); return; } this.setState({ verzonden: true, fout: false, ontbreekt: false }); Promise.all([new Promise(r => setTimeout(r, 1100)), Promise.race([this.verstuurNaarMail(d, "Nieuwe aanvraag via website: " + (d.naam || "")), new Promise(r => setTimeout(r, 1200))])]).then(() => { location.href = "/bedankt/"; }).catch(() => this.setState({ verzonden: false, fout: true })); },
       formOpen: this.state.formOpen,
       verzonden: this.state.verzonden,
       nogNietVerzonden: !this.state.verzonden,
@@ -758,7 +751,7 @@ class Component extends DCLogic {
       onvolledig: !compleet,
       knopOpacity: compleet ? 1 : 0.45,
       knopCursor: compleet ? "pointer" : "not-allowed",
-      verstuurModal: (e) => { e.preventDefault(); if (this.state.bezigModal) return; const d = Object.fromEntries(new FormData(e.target).entries()); const mist = ["naam", "bedrijf", "email", "telefoon"].filter(k => !(d[k] || "").trim()); if (mist.length || !/^\S+@\S+\.\S+$/.test((d.email || "").trim())) { this.setState({ modalFout: mist.length ? "Vul alle velden in om je aanvraag te versturen." : "Vul een geldig e-mailadres in." }); return; } this.setState({ modalVerzonden: true, modalFout: "" }); Promise.race([this.verstuurNaarMail(d, "Offerte-aanvraag via website: " + (d.naam || "")), new Promise(r => setTimeout(r, 1200))]).then(() => { location.href = "/bedankt/"; }).catch(() => this.setState({ modalVerzonden: false, modalFout: "Versturen is niet gelukt. Probeer het opnieuw of mail naar info@offertesopmaat.com." })); },
+      verstuurModal: (e) => { e.preventDefault(); if (this.state.bezigModal) return; const d = Object.fromEntries(new FormData(e.target).entries()); const mist = ["naam", "bedrijf", "email", "telefoon"].filter(k => !(d[k] || "").trim()); if (mist.length || !/^\S+@\S+\.\S+$/.test((d.email || "").trim())) { this.setState({ modalFout: mist.length ? "Vul alle velden in om je aanvraag te versturen." : "Vul een geldig e-mailadres in." }); return; } this.setState({ modalVerzonden: true, modalFout: "" }); Promise.all([new Promise(r => setTimeout(r, 1100)), Promise.race([this.verstuurNaarMail(d, "Offerte-aanvraag via website: " + (d.naam || "")), new Promise(r => setTimeout(r, 1200))])]).then(() => { location.href = "/bedankt/"; }).catch(() => this.setState({ modalVerzonden: false, modalFout: "Versturen is niet gelukt. Probeer het opnieuw of mail naar info@offertesopmaat.com." })); },
       modalKnop: this.state.bezigModal ? "Bezig met versturen..." : "Verstuur aanvraag",
       modalFoutTekst: this.state.modalFout || ""
     };
