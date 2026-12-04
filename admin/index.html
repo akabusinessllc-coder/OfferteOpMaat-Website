@@ -559,9 +559,8 @@ function vergelijking(d) {
 function toonAfhaken() {
   const d = mData;
   $('#mAfTabs').innerHTML = d.map(p => `<button type="button" data-p="${esc(p.pagina)}"${p.pagina === mAf ? ' class="on"' : ''}>${esc(pagNaam(p.pagina))}</button>`).join('') +
-    (d.length > 1 ? `<button type="button" data-p="vgl"${mAf === 'vgl' ? ' class="on"' : ''}>⚖️ Vergelijking</button>` : '');
+    `<button type="button" data-p="vgl"${mAf === 'vgl' ? ' class="on"' : ''}>⚖️ Vergelijking</button>`;
   if (!d.length) { $('#mLijst').innerHTML = '<div class="hint">Nog geen bezoekers in deze periode.</div>'; return }
-  if (mAf === 'vgl' && d.length < 2) mAf = d[0].pagina;
   $('#mLijst').innerHTML = mAf === 'vgl' ? vergelijking(d) : kaart(d.find(p => p.pagina === mAf));
 }
 $('#mAfTabs').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; mAf = b.dataset.p; toonAfhaken() });
