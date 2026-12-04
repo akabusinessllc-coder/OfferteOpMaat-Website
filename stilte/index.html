@@ -653,7 +653,7 @@ footer.ft{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;pad
 </header>
 
 <!-- 1. HERO -->
-<div class="hero" id="top">
+<div class="hero" id="top" data-meet="Hero">
   <div>
     <p class="pill">Goed gesprek gehad, en toen bleef het stil?</p>
     <h1>Het gesprek was goed. <em>Nu je offerte nog.</em></h1>
@@ -738,7 +738,7 @@ footer.ft{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;pad
 </section>
 
 <!-- 5. ZO WERKT HET -->
-<section id="demo">
+<section id="demo" data-meet="Demo (5 min ingevuld)">
   <p class="eyebrow">Zo werkt het</p>
   <h2 class="rv">In 5 minuten ingevuld. Probeer het zelf.</h2>
   <p class="lead rv">Dit is de specificatie zoals jij hem straks invult. Verander een aantal of een prijs en kijk wat er gebeurt.</p>
@@ -796,7 +796,7 @@ footer.ft{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;pad
 </section>
 
 <!-- 8. PRIJS -->
-<section id="prijs">
+<section id="prijs" data-meet="Prijs">
   <p class="eyebrow">Wat kost het</p>
   <h2 class="rv">Eén keer op maat gemaakt. Bij elke klus opnieuw te gebruiken.</h2>
   <div class="card price rv">
@@ -834,7 +834,7 @@ footer.ft{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;pad
 </section>
 
 <!-- 10. FORMULIER -->
-<div class="contact" id="contact">
+<div class="contact" id="contact" data-meet="Formulier">
   <div>
     <p class="eyebrow">Maak mijn offerte</p>
     <h2>Klaar voor een offerte die overtuigt?</h2>
@@ -988,5 +988,66 @@ footer.ft{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;pad
   });
 })();
 </script>
+<script>(function(){
+  try {
+    var URL_ = "https://sanqgqjfolygzzejbvhq.supabase.co/rest/v1/rpc/oom_bezoek?apikey=sb_publishable_Sasv3oQdP_mEByJ-lf_ekg_Z4nSJrfT";
+    var ses = ""; for (var i = 0; i < 16; i++) ses += "abcdefghijklmnopqrstuvwxyz0123456789"[Math.floor(Math.random() * 36)];
+    var pad = (location.pathname.replace(/index\.html$/, "").replace(/\/+$/, "") || "/").toLowerCase().slice(0, 60);
+    var bron = "";
+    try {
+      var q = new URLSearchParams(location.search), ref = document.referrer ? new URL(document.referrer) : null;
+      if (pad === "/bedankt" && ref && ref.hostname === location.hostname) bron = (ref.pathname.replace(/index\.html$/, "").replace(/\/+$/, "") || "/").toLowerCase();
+      else bron = q.get("utm_source") || (ref && ref.hostname !== location.hostname ? ref.hostname.replace(/^www\./, "") : "");
+    } catch (e) {}
+    var mobiel = !!(window.matchMedia && matchMedia("(pointer:coarse)").matches);
+    var gezien = {}, kliks = [], zicht = 0, sinds = document.visibilityState === "visible" ? Date.now() : 0, laatst = "";
+    var naam = function (el, i) {
+      var dm = el.getAttribute("data-meet") || "";
+      var h = (dm || el.id) ? "" : (el.querySelector(".eyebrow, .ptag, h1, h2, h3") || {}).textContent || "";
+      var n = (dm || el.id || h || el.className || "blok").replace(/\s+/g, " ").trim().slice(0, 40);
+      return (i < 9 ? "0" : "") + (i + 1) + " " + n;
+    };
+    var io = "IntersectionObserver" in window ? new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { gezien[e.target.__blok] = 1; io.unobserve(e.target); } });
+    }, { threshold: 0.25 }) : null;
+    var bekend = [];
+    function scan() {
+      var els = document.querySelectorAll(".hero, section, .proof, .midcta, .contact, #contact");
+      var lijst = [];
+      for (var i = 0; i < els.length; i++) { if (lijst.indexOf(els[i]) < 0 && els[i].offsetParent !== null) lijst.push(els[i]); }
+      lijst.forEach(function (el, i) {
+        if (bekend.indexOf(el) >= 0) return;
+        bekend.push(el); el.__blok = naam(el, i);
+        if (io) io.observe(el); else gezien[el.__blok] = 1;
+      });
+    }
+    function data() {
+      var d = zicht + (sinds ? Date.now() - sinds : 0);
+      return JSON.stringify({ s: ses, p: pad, b: Object.keys(gezien), k: kliks.slice(0, 40), d: Math.round(d / 1000), m: mobiel, r: bron.slice(0, 40) });
+    }
+    function stuur() {
+      var j = data(); if (j === laatst) return; laatst = j;
+      try {
+        if (navigator.sendBeacon && navigator.sendBeacon(URL_, new Blob([j], { type: "text/plain;charset=UTF-8" }))) return;
+      } catch (e) {}
+      try { fetch(URL_, { method: "POST", keepalive: true, headers: { "Content-Type": "text/plain;charset=UTF-8" }, body: j }).catch(function () {}); } catch (e) {}
+    }
+    document.addEventListener("click", function (e) {
+      var t = e.target && e.target.closest && e.target.closest("a, button, summary");
+      if (!t) return;
+      var l = (t.getAttribute("data-meet") || t.getAttribute("aria-label") || t.textContent || "").replace(/\s+/g, " ").trim().slice(0, 40);
+      if (l && kliks.length < 40) kliks.push(l);
+    }, true);
+    document.addEventListener("submit", function () { kliks.push("FORMULIER"); stuur(); }, true);
+    document.addEventListener("visibilitychange", function () {
+      if (document.visibilityState === "hidden") { if (sinds) { zicht += Date.now() - sinds; sinds = 0; } stuur(); }
+      else sinds = Date.now();
+    });
+    window.addEventListener("pagehide", stuur);
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", scan); else scan();
+    setTimeout(scan, 1500); setTimeout(scan, 4000);
+    setTimeout(stuur, 15000);
+  } catch (e) {}
+})();</script>
 </body>
 </html>
