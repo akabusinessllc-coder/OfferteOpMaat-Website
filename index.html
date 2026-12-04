@@ -344,7 +344,7 @@
     <a href="#" style="display: inline-flex; align-items: center; gap: 10px; color: #fff; text-decoration: none" style-hover="color: #fff"><img src="assets/90fb7dbf.png" alt="" style="display: block; width: 30px; height: auto"><span style="font-family: Manrope, sans-serif; font-weight: 800; font-size: 20px; letter-spacing: -0.02em">Offerte<span style="color: oklch(0.66 0.19 252)">Op</span>Maat</span></a>
   </header>
 
-  <section style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: clamp(32px, 5vw, 64px); align-items: center; padding: clamp(36px, 6vw, 80px) 0 clamp(32px, 5vw, 56px)">
+  <section data-meet="Hero" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: clamp(32px, 5vw, 64px); align-items: center; padding: clamp(36px, 6vw, 80px) 0 clamp(32px, 5vw, 56px)">
     <div>
       <p style="display: inline-flex; align-items: center; gap: 9px; margin: 0 0 30px; padding: 9px 16px; border-radius: 999px; background: oklch(0.62 0.19 255 / 0.14); border: 1px solid oklch(0.62 0.19 255 / 0.35); color: var(--ac2); font-family: Archivo, sans-serif; font-weight: 600; font-size: 11px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase">
         <span style="width: 7px; height: 7px; border-radius: 50%; background: var(--ac2)"></span>Een offerte die verkoopt
@@ -375,7 +375,7 @@
     </div>
   </section>
 
-  <section>
+  <section data-meet="Reviews">
     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 20px">
       <sc-for list="{{ reviews }}" as="r" hint-placeholder-count="2">
         <blockquote style="margin: 0; padding: 30px 32px; background: linear-gradient(180deg, oklch(0.235 0.03 262), oklch(0.19 0.024 265)); border: 1px solid oklch(0.33 0.035 260); box-shadow: inset 0 1px 0 oklch(1 0 0 / 0.07), 0 24px 48px -28px oklch(0 0 0 / 0.8); color: oklch(0.98 0.004 260); border-radius: 18px">
@@ -387,7 +387,7 @@
     </div>
   </section>
 
-  <section style="display: grid; justify-items: center; gap: 18px; padding: clamp(22px, 3vw, 34px) 0; margin-top: 8px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line)">
+  <section data-meet="Logo's" style="display: grid; justify-items: center; gap: 18px; padding: clamp(22px, 3vw, 34px) 0; margin-top: 8px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line)">
     <p style="margin: 0; font-size: 13px; color: oklch(0.66 0.015 260)">Gebruiken onze custom offerte:</p>
     <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 18px clamp(20px, 3.5vw, 44px)">
       <img src="assets/2c9928bc.png" alt="BouwBij Services" style="display: block; height: 38px; width: auto; max-width: 130px; object-fit: contain">
@@ -398,7 +398,7 @@
     </div>
   </section>
 
-  <section id="werkwijze" style="padding: clamp(44px, 7vw, 88px) 0; display: grid; gap: clamp(28px, 4vw, 44px)">
+  <section data-meet="Wat je krijgt" id="werkwijze" style="padding: clamp(44px, 7vw, 88px) 0; display: grid; gap: clamp(28px, 4vw, 44px)">
     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); gap: 16px clamp(28px, 4vw, 56px); align-items: end">
       <div>
         <p style="margin: 0 0 16px; font-family: Archivo, sans-serif; font-weight: 600; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ac)"><span style="display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 9px; background: var(--ac); vertical-align: middle"></span>Wat je krijgt</p>
@@ -435,7 +435,7 @@
     
   </section>
 
-  <section style="padding: clamp(40px, 6vw, 76px) 0; border-top: 1px solid var(--line)">
+  <section data-meet="Zo gaat het" style="padding: clamp(40px, 6vw, 76px) 0; border-top: 1px solid var(--line)">
     <p style="margin: 0 0 16px; font-family: Archivo, sans-serif; font-weight: 600; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ac)"><span style="display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 9px; background: var(--ac); vertical-align: middle"></span>Zo gaat het</p>
     <h2 style="margin: 0 0 40px; font-family: Manrope, sans-serif; font-weight: 700; font-size: clamp(28px, 3.6vw, 44px); line-height: 1.05; letter-spacing: -0.03em; text-wrap: pretty">Verstuur binnen 5 dagen je custom offertes</h2>
     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 145px), 1fr)); gap: 12px 26px">
@@ -458,7 +458,7 @@
     </div>
   </section>
 
-  <section id="werk" style="padding: clamp(40px, 6vw, 76px) 0; border-top: 1px solid var(--line)">
+  <section data-meet="Voorbeelden" id="werk" style="padding: clamp(40px, 6vw, 76px) 0; border-top: 1px solid var(--line)">
     <div style="display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 16px; margin-bottom: 32px">
       <div>
         <p style="margin: 0 0 14px; font-family: Archivo, sans-serif; font-weight: 600; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ac)"><span style="display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 9px; background: var(--ac); vertical-align: middle"></span>Werk</p>
@@ -496,7 +496,7 @@
     </div>
   </section>
 
-  <section id="prijs" style="padding: clamp(40px, 6vw, 80px) 0; border-top: 1px solid var(--line)">
+  <section data-meet="Prijs" id="prijs" style="padding: clamp(40px, 6vw, 80px) 0; border-top: 1px solid var(--line)">
     <div style="margin-bottom: 32px">
       <p style="margin: 0 0 14px; font-family: Archivo, sans-serif; font-weight: 600; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ac)"><span style="display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 9px; background: var(--ac); vertical-align: middle"></span>Prijs</p>
       <h2 style="margin: 0; font-family: Manrope, sans-serif; font-weight: 700; font-size: clamp(28px, 3.6vw, 44px); line-height: 1.05; letter-spacing: -0.03em">Wat kost het?</h2>
@@ -523,7 +523,7 @@
     </div>
   </section>
 
-  <section id="faq" style="padding: clamp(40px, 6vw, 76px) 0; border-top: 1px solid var(--line)">
+  <section data-meet="FAQ" id="faq" style="padding: clamp(40px, 6vw, 76px) 0; border-top: 1px solid var(--line)">
     <h2 style="margin: 0 0 32px; font-family: Manrope, sans-serif; font-weight: 700; font-size: clamp(28px, 3.6vw, 44px); line-height: 1.05; letter-spacing: -0.03em">Veelgestelde vragen</h2>
     <div style="display: grid; border-top: 1px solid var(--line)">
       <sc-for list="{{ faqs }}" as="q" hint-placeholder-count="6">
@@ -540,7 +540,7 @@
     </div>
   </section>
 
-  <section id="contact" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: clamp(28px, 4vw, 56px); padding: clamp(32px, 5vw, 56px) clamp(24px, 4vw, 52px); margin: clamp(24px, 4vw, 44px) 0; border-radius: 24px; border: 1px solid oklch(0.62 0.19 255 / 0.5); background: radial-gradient(600px 360px at 0% 0%, oklch(0.42 0.14 255 / 0.35), transparent 70%), oklch(0.19 0.024 265); box-shadow: 0 0 0 6px oklch(0.62 0.19 255 / 0.1), 0 30px 80px -30px oklch(0.55 0.2 258 / 0.5)">
+  <section data-meet="Formulier" id="contact" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: clamp(28px, 4vw, 56px); padding: clamp(32px, 5vw, 56px) clamp(24px, 4vw, 52px); margin: clamp(24px, 4vw, 44px) 0; border-radius: 24px; border: 1px solid oklch(0.62 0.19 255 / 0.5); background: radial-gradient(600px 360px at 0% 0%, oklch(0.42 0.14 255 / 0.35), transparent 70%), oklch(0.19 0.024 265); box-shadow: 0 0 0 6px oklch(0.62 0.19 255 / 0.1), 0 30px 80px -30px oklch(0.55 0.2 258 / 0.5)">
     <div>
       <p style="margin: 0 0 14px; font-family: Archivo, sans-serif; font-weight: 600; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ac)"><span style="display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 9px; background: var(--ac); vertical-align: middle"></span>Contact</p>
       <h2 style="margin: 0; font-family: Manrope, sans-serif; font-weight: 700; font-size: clamp(28px, 3.6vw, 44px); line-height: 1.04; letter-spacing: -0.035em; text-wrap: pretty">Stuur ons je huidige offerte, je hoort binnen 1 werkdag wat er beter kan</h2>
@@ -794,4 +794,65 @@ class Component extends DCLogic {
   var n=0,t=setInterval(function(){if(setup()||++n>100)clearInterval(t)},100);
 })();
 </script>
+<script>(function(){
+  try {
+    var URL_ = "https://sanqgqjfolygzzejbvhq.supabase.co/rest/v1/rpc/oom_bezoek?apikey=sb_publishable_Sasv3oQdP_mEByJ-lf_ekg_Z4nSJrfT";
+    var ses = ""; for (var i = 0; i < 16; i++) ses += "abcdefghijklmnopqrstuvwxyz0123456789"[Math.floor(Math.random() * 36)];
+    var pad = (location.pathname.replace(/index\.html$/, "").replace(/\/+$/, "") || "/").toLowerCase().slice(0, 60);
+    var bron = "";
+    try {
+      var q = new URLSearchParams(location.search), ref = document.referrer ? new URL(document.referrer) : null;
+      if (pad === "/bedankt" && ref && ref.hostname === location.hostname) bron = (ref.pathname.replace(/index\.html$/, "").replace(/\/+$/, "") || "/").toLowerCase();
+      else bron = q.get("utm_source") || (ref && ref.hostname !== location.hostname ? ref.hostname.replace(/^www\./, "") : "");
+    } catch (e) {}
+    var mobiel = !!(window.matchMedia && matchMedia("(pointer:coarse)").matches);
+    var gezien = {}, kliks = [], zicht = 0, sinds = document.visibilityState === "visible" ? Date.now() : 0, laatst = "";
+    var naam = function (el, i) {
+      var dm = el.getAttribute("data-meet") || "";
+      var h = (dm || el.id) ? "" : (el.querySelector(".eyebrow, .ptag, h1, h2, h3") || {}).textContent || "";
+      var n = (dm || el.id || h || el.className || "blok").replace(/\s+/g, " ").trim().slice(0, 40);
+      return (i < 9 ? "0" : "") + (i + 1) + " " + n;
+    };
+    var io = "IntersectionObserver" in window ? new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { gezien[e.target.__blok] = 1; io.unobserve(e.target); } });
+    }, { threshold: 0.25 }) : null;
+    var bekend = [];
+    function scan() {
+      var els = document.querySelectorAll(".hero, section, .proof, .midcta, .contact, #contact");
+      var lijst = [];
+      for (var i = 0; i < els.length; i++) { if (lijst.indexOf(els[i]) < 0 && els[i].offsetParent !== null) lijst.push(els[i]); }
+      lijst.forEach(function (el, i) {
+        if (bekend.indexOf(el) >= 0) return;
+        bekend.push(el); el.__blok = naam(el, i);
+        if (io) io.observe(el); else gezien[el.__blok] = 1;
+      });
+    }
+    function data() {
+      var d = zicht + (sinds ? Date.now() - sinds : 0);
+      return JSON.stringify({ s: ses, p: pad, b: Object.keys(gezien), k: kliks.slice(0, 40), d: Math.round(d / 1000), m: mobiel, r: bron.slice(0, 40) });
+    }
+    function stuur() {
+      var j = data(); if (j === laatst) return; laatst = j;
+      try {
+        if (navigator.sendBeacon && navigator.sendBeacon(URL_, new Blob([j], { type: "text/plain;charset=UTF-8" }))) return;
+      } catch (e) {}
+      try { fetch(URL_, { method: "POST", keepalive: true, headers: { "Content-Type": "text/plain;charset=UTF-8" }, body: j }).catch(function () {}); } catch (e) {}
+    }
+    document.addEventListener("click", function (e) {
+      var t = e.target && e.target.closest && e.target.closest("a, button, summary");
+      if (!t) return;
+      var l = (t.getAttribute("data-meet") || t.getAttribute("aria-label") || t.textContent || "").replace(/\s+/g, " ").trim().slice(0, 40);
+      if (l && kliks.length < 40) kliks.push(l);
+    }, true);
+    document.addEventListener("submit", function () { kliks.push("FORMULIER"); stuur(); }, true);
+    document.addEventListener("visibilitychange", function () {
+      if (document.visibilityState === "hidden") { if (sinds) { zicht += Date.now() - sinds; sinds = 0; } stuur(); }
+      else sinds = Date.now();
+    });
+    window.addEventListener("pagehide", stuur);
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", scan); else scan();
+    setTimeout(scan, 1500); setTimeout(scan, 4000);
+    setTimeout(stuur, 15000);
+  } catch (e) {}
+})();</script>
 </body></html>
