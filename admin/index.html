@@ -60,15 +60,43 @@ header.top { display: flex; align-items: center; justify-content: space-between;
 .st .l { font-size: 13px; color: var(--mut) }
 .st.alert .n { color: var(--bad) }
 
+.tabs { display: flex; gap: 4px; padding: 4px; margin-bottom: 18px; background: var(--surface2); border-radius: 12px; width: fit-content; max-width: 100% }
+.tabs button { min-height: 38px; padding: 0 16px; border: 0; border-radius: 9px; background: transparent; font-weight: 600; font-size: 14px; color: var(--mut) }
+.tabs button.on { background: var(--surface); color: var(--fg); box-shadow: var(--shadow) }
+.mcard { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px; margin-bottom: 14px; min-width: 0 }
+.mcard h3, .msec { margin: 0 0 12px; font-family: var(--display); font-size: 16px }
+.msec { margin: 8px 0 12px }
+.mhead { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap }
+.mhead h3 { margin: 0 }
+.mleg { display: flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--mut) }
+.mleg i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-left: 8px }
+.mleg i.b, .chart .b { background: var(--ac) } .mleg i.a, .chart .a { background: var(--ok) }
+.chart { display: flex; align-items: flex-end; gap: 4px; height: 160px; margin-top: 14px; overflow-x: auto; padding-bottom: 22px; position: relative }
+.chart .col { flex: 1 0 18px; max-width: 46px; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 2px; position: relative }
+.chart .col i { display: block; width: 100%; border-radius: 4px 4px 0 0; min-height: 2px }
+.chart .col i.a { width: 60%; position: absolute; bottom: 0; border-radius: 3px 3px 0 0; opacity: .95 }
+.chart .col span { position: absolute; bottom: -20px; font-size: 10.5px; color: var(--mut2); white-space: nowrap }
+.mtwo { display: grid; gap: 14px; grid-template-columns: 1.4fr 1fr }
+@media (max-width: 860px) { .mtwo { grid-template-columns: 1fr } }
+.tscroll { overflow-x: auto }
+.mtab { width: 100%; border-collapse: collapse; font-size: 13.5px; font-variant-numeric: tabular-nums }
+.mtab th { text-align: right; font-weight: 600; font-size: 12px; color: var(--mut2); padding: 0 8px 8px; white-space: nowrap }
+.mtab th:first-child, .mtab td:first-child { text-align: left; padding-left: 0 }
+.mtab td { text-align: right; padding: 9px 8px; border-top: 1px solid var(--line); white-space: nowrap }
+.mtab td.conv { color: var(--ok); font-weight: 700 }
+.mbron { display: grid; grid-template-columns: minmax(0, 1fr) 40px; gap: 4px 10px; align-items: center; font-size: 13.5px; margin-bottom: 8px }
+.mbron .bar { grid-column: 1 / -1; height: 6px; border-radius: 999px; background: var(--surface2); overflow: hidden }
+.mbron .bar i { display: block; height: 100%; background: var(--ac); border-radius: 999px }
+.mbron b { text-align: right; font-variant-numeric: tabular-nums }
 .meet { margin-bottom: 18px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px }
 .meet > summary { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 16px; cursor: pointer; font-family: var(--display); font-weight: 700; font-size: 16px }
 .meet > summary::-webkit-details-marker { display: none }
 .meet > summary::after { content: "▾"; color: var(--mut2); transition: transform .2s }
 .meet[open] > summary::after { transform: rotate(180deg) }
 .meet .mbody { padding: 0 16px 16px }
-.meet .mtool { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px }
-.meet .mtool button { min-height: 32px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); font-size: 13px; font-weight: 600 }
-.meet .mtool button.on { background: var(--ac); border-color: var(--ac); color: #fff }
+.mtool { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px }
+.mtool button { min-height: 32px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); font-size: 13px; font-weight: 600 }
+.mtool button.on { background: var(--ac); border-color: var(--ac); color: #fff }
 .mgrid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)) }
 .mpag { border: 1px solid var(--line); border-radius: 12px; padding: 14px; background: var(--bg) }
 .mpag h3 { margin: 0; font-family: var(--display); font-size: 17px }
@@ -183,6 +211,11 @@ header.top { display: flex; align-items: center; justify-content: space-between;
     <button class="btn pri" type="submit" id="lgJa" style="justify-content:center;min-height:44px">Inloggen</button>
   </form>
   <div id="main" hidden>
+    <nav class="tabs" id="tabs" role="tablist" aria-label="Afdelingen">
+      <button type="button" role="tab" data-tab="klanten" class="on">👥 Klanten</button>
+      <button type="button" role="tab" data-tab="bezoekers">📊 Bezoekers</button>
+    </nav>
+    <div id="tabKlanten">
     <section class="stats" aria-label="Overzicht">
       <div class="st"><div class="n" id="sActief">–</div><div class="l">Lopende klanten</div></div>
       <div class="st"><div class="n" id="sWerk">–</div><div class="l">In productie of bijschaven</div></div>
@@ -190,13 +223,6 @@ header.top { display: flex; align-items: center; justify-content: space-between;
       <div class="st"><div class="n" id="sPunten">–</div><div class="l">Open bijschaafpunten</div></div>
       <div class="st"><div class="n" id="sOmzet">–</div><div class="l">Omzet (betaald)</div></div>
     </section>
-    <details class="meet" id="meet">
-      <summary>📊 Bezoekers per pagina</summary>
-      <div class="mbody">
-        <div class="mtool" id="mDagen"><button type="button" data-d="1">Vandaag</button><button type="button" data-d="7" class="on">7 dagen</button><button type="button" data-d="30">30 dagen</button><button type="button" data-d="90">90 dagen</button></div>
-        <div id="mLijst" class="hint">Laden…</div>
-      </div>
-    </details>
     <div class="alerts" id="alerts"></div>
     <div class="toolbar">
       <input class="search" id="zoek" type="search" placeholder="Zoek op bedrijf, naam, e-mail, telefoon of plaats" aria-label="Zoeken">
@@ -204,6 +230,24 @@ header.top { display: flex; align-items: center; justify-content: space-between;
     <div class="chips" id="chips" role="group" aria-label="Filter op status"></div>
     <div id="lijst"><div class="empty"><h2>Klanten laden…</h2>Even geduld, je klantenbestand wordt opgehaald.</div></div>
     <p class="note" id="note"></p>
+    </div>
+    <div id="tabBezoekers" hidden>
+      <div class="mtool" id="mDagen"><button type="button" data-d="1">Vandaag</button><button type="button" data-d="7" class="on">7 dagen</button><button type="button" data-d="30">30 dagen</button><button type="button" data-d="90">90 dagen</button></div>
+      <section class="stats" aria-label="Bezoekers overzicht">
+        <div class="st"><div class="n" id="kBez">–</div><div class="l">Bezoekers</div></div>
+        <div class="st"><div class="n" id="kAanv">–</div><div class="l">Aanvragen</div></div>
+        <div class="st"><div class="n" id="kConv">–</div><div class="l">Conversie</div></div>
+        <div class="st"><div class="n" id="kTijd">–</div><div class="l">Gem. tijd op pagina</div></div>
+        <div class="st"><div class="n" id="kMob">–</div><div class="l">Op mobiel</div></div>
+      </section>
+      <div class="mcard"><div class="mhead"><h3>Per dag</h3><span class="mleg"><i class="b"></i>Bezoekers <i class="a"></i>Aanvragen</span></div><div id="mDag" class="chart"></div></div>
+      <div class="mtwo">
+        <div class="mcard"><h3>Pagina's vergelijken</h3><div class="tscroll"><table class="mtab" id="mPag"></table></div></div>
+        <div class="mcard"><h3>Bronnen</h3><div id="mBron"></div><p class="hint" style="margin:10px 0 0">Zet <b>?utm_source=facebook</b> achter je advertentielink om bronnen te herkennen.</p></div>
+      </div>
+      <h3 class="msec">Waar haken ze af?</h3>
+      <div id="mLijst" class="mgrid"><div class="hint">Laden…</div></div>
+    </div>
   </div>
 </div>
 
@@ -439,28 +483,55 @@ document.addEventListener('click', async e => {
 });
 
 
+// ---------- afdelingen (tabbladen) ----------
+let tab = 'klanten';
+function toonTab(t) {
+  tab = t === 'bezoekers' ? 'bezoekers' : 'klanten';
+  document.querySelectorAll('#tabs button').forEach(b => { const on = b.dataset.tab === tab; b.classList.toggle('on', on); b.setAttribute('aria-selected', on) });
+  $('#tabKlanten').hidden = tab !== 'klanten'; $('#tabBezoekers').hidden = tab !== 'bezoekers';
+  $('#btnNieuw').hidden = tab !== 'klanten' || !magSchrijven;
+  try { localStorage.setItem('oomTab', tab) } catch {}
+  if (tab === 'bezoekers') laadMeting();
+}
+$('#tabs').addEventListener('click', e => { const b = e.target.closest('button[data-tab]'); if (b) toonTab(b.dataset.tab) });
+
 // ---------- bezoekersmeting ----------
 let mDagen = 7;
 const pct = (a, b) => b ? Math.round(100 * a / b) : 0;
+const tijd = s => { s = Math.round(s || 0); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0') };
+const pagNaam = p => p === '/' ? 'Hoofdsite' : p;
 async function laadMeting() {
-  $('#mLijst').textContent = 'Laden…';
-  const r = await sb.rpc('admin_bezoeken', { p_dagen: mDagen });
-  if (r.error) { $('#mLijst').textContent = 'Kon de bezoekers niet laden.'; return }
-  const d = r.data || [];
-  if (!d.length) { $('#mLijst').textContent = 'Nog geen bezoekers in deze periode.'; return }
-  $('#mLijst').className = 'mgrid';
+  $('#mLijst').innerHTML = '<div class="hint">Laden…</div>';
+  const [r, x] = await Promise.all([sb.rpc('admin_bezoeken', { p_dagen: mDagen }), sb.rpc('admin_meting_extra', { p_dagen: mDagen })]);
+  if (r.error || x.error) { $('#mLijst').innerHTML = '<div class="hint">Kon de bezoekers niet laden.</div>'; return }
+  const d = r.data || [], e = x.data || { dagen: [], bronnen: [] };
+  const tot = d.reduce((a, p) => a + p.bezoekers, 0), aanv = d.reduce((a, p) => a + p.verzonden, 0);
+  const sec = tot ? d.reduce((a, p) => a + p.seconden * p.bezoekers, 0) / tot : 0, mob = tot ? d.reduce((a, p) => a + p.mobiel * p.bezoekers, 0) / tot : 0;
+  $('#kBez').textContent = tot; $('#kAanv').textContent = aanv; $('#kConv').textContent = pct(aanv, tot) + '%'; $('#kTijd').textContent = tijd(sec); $('#kMob').textContent = Math.round(mob) + '%';
+  // per dag
+  const dagen = e.dagen || [], max = Math.max(1, ...dagen.map(q => q.n));
+  $('#mDag').innerHTML = dagen.length ? dagen.map(q => `<div class="col" title="${q.dag}: ${q.n} bezoekers, ${q.a} aanvragen"><i class="b" style="height:${Math.max(2, 100 * q.n / max)}%"></i><i class="a" style="height:${q.a ? Math.max(4, 100 * q.a / max) : 0}%"></i><span>${q.dag.slice(8)}-${q.dag.slice(5, 7)}</span></div>`).join('') : '<div class="hint" style="align-self:center">Nog geen bezoekers in deze periode.</div>';
+  // pagina's vergelijken
+  const prijsPct = p => { const b = (p.blokken || []).find(q => /prijs$/i.test(q.blok)); return b ? pct(b.n, p.bezoekers) + '%' : '–' };
+  $('#mPag').innerHTML = '<tr><th>Pagina</th><th>Bezoekers</th><th>Zag prijs</th><th>Aanvragen</th><th>Conversie</th><th>Gem. tijd</th></tr>' +
+    (d.length ? d.map(p => `<tr><td>${esc(pagNaam(p.pagina))}</td><td>${p.bezoekers}</td><td>${prijsPct(p)}</td><td>${p.verzonden}</td><td class="conv">${pct(p.verzonden, p.bezoekers)}%</td><td>${tijd(p.seconden)}</td></tr>`).join('') : '<tr><td colspan="6" class="hint">Nog geen bezoekers.</td></tr>');
+  // bronnen
+  const br = e.bronnen || [], bt = br.reduce((a, q) => a + q.n, 0);
+  $('#mBron').innerHTML = br.length ? br.map(q => `<div class="mbron"><span>${esc(q.bron)}</span><b>${pct(q.n, bt)}%</b><span class="bar"><i style="width:${pct(q.n, bt)}%"></i></span></div>`).join('') : '<div class="hint">Nog geen bronnen.</div>';
+  // funnel per pagina
+  if (!d.length) { $('#mLijst').innerHTML = '<div class="hint">Nog geen bezoekers in deze periode.</div>'; return }
   $('#mLijst').innerHTML = d.map(p => {
-    const n = p.bezoekers, m = Math.floor((p.seconden || 0) / 60), sec = (p.seconden || 0) % 60;
+    const n = p.bezoekers;
     const blokken = (p.blokken || []).map(b => `<div class="mrow"><span class="lbl">${esc(b.blok.replace(/^\d+\s/, ''))}</span><span class="pct">${pct(b.n, n)}%</span><span class="bar"><i style="width:${pct(b.n, n)}%"></i></span></div>`).join('');
     const kliks = (p.kliks || []).map(k => `<div><span>${esc(k.klik === 'FORMULIER' ? 'Formulier verstuurd (poging)' : k.klik)}</span><b>${k.n}</b></div>`).join('');
-    return `<div class="mpag"><h3>${esc(p.pagina === '/' ? 'Hoofdsite' : p.pagina)}</h3>
-      <div class="mkpi"><span><b>${n}</b> bezoekers</span><span><b>${m}:${String(sec).padStart(2, '0')}</b> gem. tijd</span><span><b>${p.mobiel}%</b> mobiel</span><span class="conv"><b>${p.verzonden}</b> aanvragen (${pct(p.verzonden, n)}%)</span></div>
+    return `<div class="mpag"><h3>${esc(pagNaam(p.pagina))}</h3>
+      <div class="mkpi"><span><b>${n}</b> bezoekers</span><span><b>${tijd(p.seconden)}</b> gem. tijd</span><span><b>${p.mobiel}%</b> mobiel</span><span class="conv"><b>${p.verzonden}</b> aanvragen (${pct(p.verzonden, n)}%)</span></div>
       ${blokken || '<div class="hint">Nog geen blokken gezien.</div>'}
       ${kliks ? `<div class="mkl"><div style="font-weight:600;color:var(--fg)">Meest geklikt</div>${kliks}</div>` : ''}</div>`;
   }).join('');
 }
-$('#meet').addEventListener('toggle', () => { if ($('#meet').open) laadMeting() });
 $('#mDagen').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; mDagen = +b.dataset.d; document.querySelectorAll('#mDagen button').forEach(x => x.classList.toggle('on', x === b)); laadMeting() });
+
 // ---------- inloggen & laden ----------
 async function laad() {
   const [kr, ar] = await Promise.all([sb.from('klanten').select('id,data'), sb.from('apps').select('slug,sleutel')]);
@@ -469,7 +540,7 @@ async function laad() {
   apps = Object.fromEntries((ar.data || []).map(a => [a.slug, a.sleutel]));
   geladen = true; render();
   const h = decodeURIComponent(location.hash.slice(1));
-  if (h && klant(h)) { history.replaceState(null, '', location.pathname); openPaneel(h) }
+  if (h && klant(h)) { history.replaceState(null, '', location.pathname); if (tab !== 'klanten') toonTab('klanten'); openPaneel(h) }
 }
 window.addEventListener('hashchange', () => { const h = decodeURIComponent(location.hash.slice(1)); if (h && geladen) laad().catch(() => {}) });
 
@@ -509,6 +580,9 @@ async function naInloggen() {
   $('#login').hidden = true; $('#main').hidden = false; $('#btnUit').hidden = false;
   magSchrijven = true; $('#btnNieuw').disabled = false; $('#btnNieuw').hidden = false;
   try { await laad() } catch { $('#note').textContent = 'Het klantenbestand kon niet worden geladen. Ververs de pagina.' }
+  let t0 = 'klanten'; try { t0 = localStorage.getItem('oomTab') || 'klanten' } catch {}
+  if (location.hash.length > 1) t0 = 'klanten';
+  toonTab(t0);
   pushStatus().catch(() => {});
 }
 function toonLogin(fout) { $('#main').hidden = true; $('#btnUit').hidden = true; $('#btnPush').hidden = true; $('#btnNieuw').disabled = true; $('#btnNieuw').hidden = true; $('#login').hidden = false; $('#lgFout').textContent = fout || ''; setTimeout(() => $('#lgNaam').focus(), 30) }
