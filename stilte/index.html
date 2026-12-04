@@ -551,6 +551,10 @@ blockquote footer{margin-top:18px;font-size:12.5px;font-weight:600;color:var(--m
 .pnum span{font-weight:600;margin:0 .08em;opacity:.7}
 .plbl{margin-top:14px;font-family:Manrope,sans-serif;font-weight:700;font-size:clamp(20px,2.2vw,26px);color:#fff}
 .pwho{margin-top:6px;font-size:15px;color:oklch(1 0 0/.78)}
+.story-in{max-width:640px;margin-top:6px}
+.story-in p{margin:0 0 18px;font-size:clamp(18px,1.7vw,21px);line-height:1.6;color:var(--mut)}
+.story-in .beat{color:#fff;font-weight:600}
+.story-in .punch{margin:28px 0 0;padding-left:18px;border-left:3px solid var(--ac);font-family:Manrope,sans-serif;font-weight:700;font-size:clamp(22px,2.4vw,28px);line-height:1.3;letter-spacing:-.02em;color:#fff}
 /* voorbeelden */
 .ex{display:grid;gap:14px;margin-top:34px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
 .ex figure{margin:0;border-radius:18px;overflow:hidden;position:relative;aspect-ratio:4/5;background:var(--bg2)}
@@ -573,6 +577,12 @@ blockquote footer{margin-top:18px;font-size:12.5px;font-weight:600;color:var(--m
 .price.card{background:#fff;border:0;color:#14171c;box-shadow:0 40px 90px -40px oklch(0 0 0/.9)}
 .price .amt{color:#0f1420}.price .amt small{color:#6b7280}.price .sub{color:#4b5563}
 .price li{color:#1f2430}
+.price .four{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.price .four li{display:grid;grid-template-columns:24px 1fr;gap:4px 12px;align-items:start}
+.price .four li:before{grid-row:span 2}
+.price .four b{font-size:17px;color:#0f1420}
+.price .four span{grid-column:2;font-size:14.5px;color:#5b6472;line-height:1.4}
+.price .extra{margin:18px 0 0;padding-top:14px;border-top:1px solid #e8ebf0;font-size:13.5px;color:#6b7280}
 /* faq */
 .faq{margin-top:30px;border-top:1px solid var(--line)}
 .faq details{border-bottom:1px solid var(--line)}
@@ -626,7 +636,7 @@ footer.ft{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;pad
   <div>
     <p class="pill">Goed gesprek gehad, en toen bleef het stil?</p>
     <h1>Het gesprek was goed. <em>Nu je offerte nog.</em></h1>
-    <p class="lead">Een professionele offerte op maat, in jouw huisstijl. Psychologisch opgebouwd in de volgorde waarin je klant beslist, strak vormgegeven en klaar om bij elke klant opnieuw te gebruiken.</p>
+    <p class="lead">Aan tafel overtuig jij de klant. Zodra je weg bent, moet je offerte dat overnemen. Een professionele offerte op maat, in jouw huisstijl, die laat zien waarom jij je prijs waard bent.</p>
     <a class="btn cta" href="#prijs">Maak mijn offerte
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     <p class="trust">Binnen één klus terugverdiend<i>·</i>geen abonnement<i>·</i>antwoord binnen 1 werkdag</p>
@@ -649,6 +659,18 @@ footer.ft{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;pad
     <img src="/assets/logo-groenmeesters.webp" alt="Groenmeesters Hoveniers">
   </div>
 </div>
+
+<!-- 1b. HERKENNING -->
+<section class="story">
+  <p class="eyebrow">Herkenbaar?</p>
+  <div class="story-in rv">
+    <p>Je rijdt naar een klant. Je neemt de tijd, denkt mee en geeft advies. Het gesprek voelt goed. Je hebt het idee dat de klus bijna binnen is.</p>
+    <p>Thuis maak je de offerte en stuur je hem op.</p>
+    <p class="beat">Een dag niks. Drie dagen niks. Een week later hoor je dat hij voor een ander heeft gekozen.</p>
+    <p>Terwijl jij weet dat je goed werk levert.</p>
+    <p class="punch">Aan tafel ziet de klant je kwaliteit. In je offerte ziet hij vooral je prijs.</p>
+  </div>
+</section>
 
 <!-- 2. OVERTUIGT -->
 <section>
@@ -696,26 +718,6 @@ footer.ft{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;pad
   </div>
 </section>
 
-<!-- 6. RESULTATEN -->
-<section>
-  <p class="eyebrow">Wat klanten zeggen</p>
-  <div class="quotes">
-    <blockquote class="card rv"><p>Nooit geweten dat een betere offerte het verschil zou maken in mijn bedrijf. Sinds de nieuwe offerte is mijn bedrijf gegroeid, veel meer van onze offertes geaccepteerd waardoor ik flink aan de slag ken. Ik doe niks anders dan eerst.</p><footer>Aannemer · klant sinds 2025</footer></blockquote>
-    <blockquote class="card rv"><p>Van 3 naar 12 klussen per maand. Een ding wat me het meeste opviel is dat klanten niet meer vragen om bedenktijd, ze zeggen gewoon ja.</p><footer>Vakbedrijf · klant sinds 2025</footer></blockquote>
-  </section>
-
-<!-- 7. VOORBEELDEN -->
-<section>
-  <p class="eyebrow">Voorbeelden</p>
-  <h2 class="rv">Elke offerte in de stijl van het bedrijf</h2>
-  <p class="lead rv">Geen template met jouw logo erop geplakt. Elke offerte wordt gemaakt voor het vak en de uitstraling van het bedrijf.</p>
-  <div class="ex">
-    <figure class="rv"><img src="/assets/werk-tuinarchitect.webp" alt="Voorbeeldofferte tuinarchitect" loading="lazy"><figcaption>Tuinarchitect <span>· rustig &amp; natuurlijk</span></figcaption></figure>
-    <figure class="rv"><img src="/assets/werk-schilder.webp" alt="Voorbeeldofferte schildersbedrijf" loading="lazy"><figcaption>Schilder <span>· fris &amp; modern</span></figcaption></figure>
-    <figure class="rv"><img src="/assets/werk-dakdekker.webp" alt="Voorbeeldofferte dakdekker" loading="lazy"><figcaption>Dakdekker <span>· stoer &amp; premium</span></figcaption></figure>
-  </div>
-</section>
-
 <!-- 5. ZO WERKT HET -->
 <section id="demo">
   <p class="eyebrow">Zo werkt het</p>
@@ -748,6 +750,26 @@ footer.ft{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;pad
   </div>
 </section>
 
+<!-- 6. RESULTATEN -->
+<section>
+  <p class="eyebrow">Wat klanten zeggen</p>
+  <div class="quotes">
+    <blockquote class="card rv"><p>Nooit geweten dat een betere offerte het verschil zou maken in mijn bedrijf. Sinds de nieuwe offerte is mijn bedrijf gegroeid, veel meer van onze offertes geaccepteerd waardoor ik flink aan de slag ken. Ik doe niks anders dan eerst.</p><footer>Aannemer · klant sinds 2025</footer></blockquote>
+    <blockquote class="card rv"><p>Van 3 naar 12 klussen per maand. Een ding wat me het meeste opviel is dat klanten niet meer vragen om bedenktijd, ze zeggen gewoon ja.</p><footer>Vakbedrijf · klant sinds 2025</footer></blockquote>
+  </section>
+
+<!-- 7. VOORBEELDEN -->
+<section>
+  <p class="eyebrow">Voorbeelden</p>
+  <h2 class="rv">Elke offerte in de stijl van het bedrijf</h2>
+  <p class="lead rv">Geen template met jouw logo erop geplakt. Elke offerte wordt gemaakt voor het vak en de uitstraling van het bedrijf.</p>
+  <div class="ex">
+    <figure class="rv"><img src="/assets/werk-tuinarchitect.webp" alt="Voorbeeldofferte tuinarchitect" loading="lazy"><figcaption>Tuinarchitect <span>· rustig &amp; natuurlijk</span></figcaption></figure>
+    <figure class="rv"><img src="/assets/werk-schilder.webp" alt="Voorbeeldofferte schildersbedrijf" loading="lazy"><figcaption>Schilder <span>· fris &amp; modern</span></figcaption></figure>
+    <figure class="rv"><img src="/assets/werk-dakdekker.webp" alt="Voorbeeldofferte dakdekker" loading="lazy"><figcaption>Dakdekker <span>· stoer &amp; premium</span></figcaption></figure>
+  </div>
+</section>
+
 <!-- 8. PRIJS -->
 <section id="prijs">
   <p class="eyebrow">Wat kost het</p>
@@ -758,15 +780,15 @@ footer.ft{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;pad
       <p class="sub">Eén extra klus en hij is terugverdiend. Binnen 5 dagen klaar, daarna verstuur je zoveel offertes als je wilt.</p>
       <a class="btn cta" href="#contact" style="margin-top:24px">Maak mijn offerte</a>
     </div>
-    <ul>
-      <li>Intake van 15 minuten over je werk en je klanten</li>
-      <li>Overtuigende teksten van onze copywriter</li>
-      <li>Ontwerp in jouw huisstijl door onze designers</li>
-      <li>Je eigen online offerte die zelf rekent</li>
-      <li>Werkt op je telefoon en je computer</li>
-      <li>Bijschaven tot jij er volledig achter staat</li>
-      <li>Geen abonnement, geen nakosten</li>
-    </ul>
+    <div>
+      <ul class="four">
+        <li><b>Teksten op maat</b><span>door een copywriter, zodat je overtuigender overkomt</span></li>
+        <li><b>Professioneel design</b><span>in jouw huisstijl, zodat je meer vertrouwen uitstraalt</span></li>
+        <li><b>Je eigen online offerte</b><span>geen geklooi meer met Word en Excel</span></li>
+        <li><b>Bedragen rekenen zichzelf uit</b><span>tijd besparen en geen rekenfouten</span></li>
+      </ul>
+      <p class="extra">Inclusief intake van 15 minuten · bijschaven tot jij er achter staat · geen abonnement</p>
+    </div>
   </div>
 </section>
 
