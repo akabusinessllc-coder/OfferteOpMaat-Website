@@ -430,7 +430,29 @@ var STAPPEN = [
     document.getElementById('subject').value = 'Nieuwe intake: ' + (val('Bedrijfsnaam') || 'onbekend bedrijf');
     sending = true; verder.disabled = true; terug.disabled = true; verder.textContent = 'Bezig met versturen…';
     store(function () { localStorage.removeItem(KEY); localStorage.removeItem(KEY + '-step'); });
-    form.submit();
+    var klaar = false; function door() { if (klaar) return; klaar = true; form.submit(); }
+    setTimeout(door, 30000);
+    opslaan().then(door, door);
+  }
+
+  /* ---------- ook opslaan in het dashboard (de mail blijft als back-up) ---------- */
+  var SB = 'https://sanqgqjfolygzzejbvhq.supabase.co', SBK = 'sb_publishable_Sasv3oQdP_mEByJ-lf_ekg_Z4nSJrfT';
+  var CODE = (function () { try { return (new URLSearchParams(location.search).get('k') || '').replace(/[^a-z0-9-]/gi, '').slice(0, 40); } catch (e) { return ''; } })();
+  function opslaan() {
+    var data = {}, map = (CODE || 'zonder-code') + '/' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7) + '/';
+    new FormData(form).forEach(function (v, k) {
+      if (k.charAt(0) === '_' || typeof v !== 'string' || !v.trim()) return;
+      data[k] = data[k] ? data[k] + ', ' + v.trim() : v.trim();
+    });
+    var files = [].filter.call(form.querySelectorAll('input[type=file]'), function (f) { return f.files && f.files[0]; });
+    return Promise.all(files.map(function (f, i) {
+      var file = f.files[0], naam = (i + 1) + '-' + file.name.replace(/[^a-z0-9._-]+/gi, '-').slice(-80);
+      return fetch(SB + '/storage/v1/object/intake/' + map + naam, { method: 'POST', headers: { apikey: SBK, 'content-type': file.type || 'application/octet-stream' }, body: file })
+        .then(function (r) { return r.ok ? { veld: f.name, naam: file.name, pad: map + naam } : null; }, function () { return null; });
+    })).then(function (best) {
+      return fetch(SB + '/rest/v1/rpc/oom_intake', { method: 'POST', headers: { apikey: SBK, 'content-type': 'application/json' },
+        body: JSON.stringify({ p: { code: CODE, data: data, bestanden: best.filter(Boolean) } }) });
+    });
   }
 
   verder.addEventListener('click', function () {
