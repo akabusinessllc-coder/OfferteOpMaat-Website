@@ -81,6 +81,16 @@ header.top { display: flex; align-items: center; justify-content: space-between;
 @media (max-width: 640px) { .lrij { flex-direction: column; align-items: stretch } .lrij .lk { justify-content: flex-start } }
 .intake { border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; margin-bottom: 10px; background: var(--surface) }
 .intake > summary { cursor: pointer; font-weight: 600 }
+.istatus { margin: 12px 0 4px; padding: 10px 12px; border-radius: 10px; font-size: 14px; font-weight: 600 }
+.istatus.ok { background: color-mix(in oklab, var(--ok) 16%, transparent); color: var(--ok) }
+.istatus.warn { background: color-mix(in oklab, #f59e0b 16%, transparent); color: #d97706 }
+.igroep { margin-top: 16px } .igroep h5 { margin: 0 0 4px; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--mut2) }
+.leeg { color: var(--mut2) } .mis { color: #d97706; font-weight: 600; font-size: 12px }
+.chips2 { display: flex; flex-wrap: wrap; gap: 5px } .chips2 span { padding: 3px 9px; border-radius: 999px; background: var(--surface2); font-size: 12.5px }
+.kleuren { display: flex; flex-wrap: wrap; gap: 10px } .kleuren span { display: inline-flex; align-items: center; gap: 6px; font-variant-numeric: tabular-nums } .kleuren i { width: 22px; height: 22px; border-radius: 6px; border: 1px solid var(--line) }
+.thumb { display: block; width: 140px; height: 90px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface2) center / contain no-repeat; cursor: pointer; position: relative; padding: 0 }
+.thumb span { position: absolute; left: 6px; bottom: 4px; right: 6px; font-size: 11px; color: var(--mut); text-align: left; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+.thumb.geladen span { display: none }
 .ibest { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 4px }
 .ilijst { margin-top: 10px }
 .ir { display: grid; grid-template-columns: 38% 1fr; gap: 10px; padding: 8px 0; border-top: 1px solid var(--line); font-size: 13.5px }
@@ -347,6 +357,7 @@ function render() {
     else if (k.datums?.aanvraag) meta.push('Aanvraag ' + fmtD(k.datums.aanvraag));
     if (d !== null) meta.push(d < 0 ? `<b>${-d} dag${d === -1 ? '' : 'en'} te laat</b>` : `Nog ${d} dag${d === 1 ? '' : 'en'}`);
     if (op) meta.push(`<i>${op} open punt${op === 1 ? '' : 'en'}</i>`);
+    if (intakes.some(i => i.klant_id === k.id)) meta.push('📝 Intake binnen');
     return `<button class="card" type="button" data-open="${esc(k.id)}">
       <div class="row"><h3>${esc(k.bedrijf || 'Naamloos')}</h3><span class="pill s-${s.g}">${s.t}</span></div>
       <div class="who">${esc([k.contact, k.branche, k.plaats].filter(Boolean).join(' · ') || 'Nog geen contactgegevens')}</div>
@@ -357,7 +368,12 @@ function render() {
 
 // ---------- dossier ----------
 function klant(id) { return klanten.find(k => k.id === id) }
-function openPaneel(id) { openId = id; renderPaneel(true) }
+function openPaneel(id) { openId = id; renderPaneel(true); verversIntakes() }
+async function verversIntakes() {
+  const r = await sb.rpc('admin_intakes'); if (r.error) return;
+  const voor = JSON.stringify(intakes.map(i => i.id)); intakes = r.data || [];
+  if (JSON.stringify(intakes.map(i => i.id)) !== voor) { render(); const k = klant(openId), b = $('#intakeBlok'); if (k && b) { b.innerHTML = intakeBlok(k); laadThumbs() } }
+}
 function sluitPaneel() { openId = null; $('#paneel').hidden = true; $('#paneel').innerHTML = '' }
 
 function renderPaneel(volledig) {
@@ -401,6 +417,7 @@ function renderPaneel(volledig) {
     </div></aside>`;
   p.hidden = false;
   renderLijstjes(k);
+  laadThumbs();
 }
 
 function renderLijstjes(k) {
@@ -494,12 +511,43 @@ function intakeBlok(k) {
   const linkRij = link ? `<div class="f full"><label>Intake-link voor deze klant</label><div class="copyrow"><input readonly value="${esc(link)}" id="cp-intake" aria-label="Intake-link"><button class="btn small" type="button" data-kopieer="cp-intake">Kopieer</button></div></div>`
     : (magSchrijven ? `<button class="btn small pri" type="button" id="btnIntakeLink">Maak intake-link voor deze klant</button>` : '');
   if (!lijst.length) return `<p class="hint">Nog geen intake binnen. Stuur na de call deze link; de ingevulde intake verschijnt dan hier.</p><div class="fields">${linkRij}</div>`;
-  return lijst.map((i, n) => {
-    const d = new Date(i.t).toLocaleString('nl-NL', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' });
-    const rijen = Object.entries(i.data || {}).map(([v, w]) => `<div class="ir"><span>${esc(NETTE[v] || v)}</span><div>${/^#[0-9a-f]{6}$/i.test(w) ? `<i class="kl" style="background:${w}"></i>` : ''}${esc(w).replace(/\n/g, '<br>')}</div></div>`).join('');
-    const best = (i.bestanden || []).map(b => `<button class="btn small" type="button" data-bestand="${esc(b.pad)}">📎 ${esc(b.veld)}: ${esc(b.naam)}</button>`).join('');
-    return `<details class="intake"${n === 0 ? ' open' : ''}><summary>Intake van ${d}</summary>${best ? `<div class="ibest">${best}</div>` : ''}<div class="ilijst">${rijen}</div></details>`;
-  }).join('') + (link ? `<details class="intake"><summary>Intake-link</summary><div class="fields">${linkRij}</div></details>` : '');
+  return lijst.map((i, n) => intakeKaart(i, n === 0)).join('') + (link ? `<details class="intake"><summary>Intake-link</summary><div class="fields">${linkRij}</div></details>` : '');
+}
+const IGROEP = [
+  ['Je bedrijf', [['Bedrijfsnaam'], ['Naam', 'Naam'], ['email', 'E-mail'], ['Telefoon'], ['Website'], ['Type bedrijf en specialiteit', 'Type / specialiteit'], ['Werkt voor', 'Werkt voor']]],
+  ['Sterke punten', [['Sterke punten', 'Sterkste punten', 'chips'], ['Wat maakt je sterk', 'Wat maakt hem sterk'], ['Teamgrootte'], ['Garantie']]],
+  ['Werkwijze', [['Werkwijze'], ['Betalingsregeling'], ['Moet erin', 'Moet erin', 'chips'], ['Moet er niet in', 'Moet er niet in']]],
+  ['Huisstijl', [['Logo', 'Logo', 'file'], ['Kleuren', 'Merkkleuren', 'kleur'], ['Uitstraling'], ['Aanspreekvorm'], ['Slogan']]],
+  ["Foto's en bestanden", [['Huidige offerte', 'Huidige offerte', 'file'], ['Omslagfoto', 'Omslagfoto', 'file'], ['Projectfoto 1', 'Projectfoto', 'file'], ['Projectfoto 2', 'Projectfoto', 'file'], ['Link fotos', "Link naar meer foto's"], ['Opmerkingen']]],
+];
+const IVERPLICHT = ['Bedrijfsnaam', 'Naam', 'email', 'Telefoon', 'Type bedrijf en specialiteit', 'Werkt voor', 'Sterke punten', 'Wat maakt je sterk', 'Teamgrootte', 'Garantie', 'Werkwijze', 'Betalingsregeling', 'Logo', 'Kleuren', 'Uitstraling', 'Aanspreekvorm'];
+function intakeKaart(i, open) {
+  const data = i.data || {}, best = Object.fromEntries((i.bestanden || []).map(b => [b.veld, b]));
+  const heeft = v => best[v] || (data[v] && String(data[v]).trim());
+  const label = v => (IGROEP.flatMap(g => g[1]).find(x => x[0] === v) || [v, v])[1] || v;
+  const mist = IVERPLICHT.filter(v => !heeft(v));
+  const d = new Date(i.t).toLocaleString('nl-NL', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' });
+  const waarde = (v, soort) => {
+    if (soort === 'file') { const b = best[v]; if (!b) return '<span class="leeg">—</span>'; return /\.(png|jpe?g|webp|gif|svg)$/i.test(b.naam) ? `<button type="button" class="thumb" data-bestand="${esc(b.pad)}" data-thumb="${esc(b.pad)}" title="Openen"><span>${esc(b.naam)}</span></button>` : `<button class="btn small" type="button" data-bestand="${esc(b.pad)}">📎 ${esc(b.naam)}</button>` }
+    const w = data[v]; if (!w || !String(w).trim()) return '<span class="leeg">—</span>';
+    if (soort === 'chips') return '<div class="chips2">' + String(w).split(/,\s*/).filter(Boolean).map(c => `<span>${esc(c)}</span>`).join('') + '</div>';
+    if (soort === 'kleur') { const hex = String(w).match(/#[0-9a-f]{6}\b/gi) || []; return (hex.length ? '<div class="kleuren">' + hex.map(h => `<span><i style="background:${h}"></i>${h}</span>`).join('') + '</div>' : '') + (hex.length && String(w).replace(/#[0-9a-f]{6}\b|,|\s/gi, '') === '' ? '' : `<div>${esc(w)}</div>`) }
+    if (/^https?:\/\//i.test(w)) return `<a href="${esc(w)}" target="_blank" rel="noopener">${esc(w)}</a>`;
+    return esc(w).replace(/\n/g, '<br>');
+  };
+  const bekend = new Set(IGROEP.flatMap(g => g[1].map(x => x[0])));
+  const overig = Object.keys(data).filter(v => !bekend.has(v));
+  const groepen = IGROEP.map(([t, velden]) => `<div class="igroep"><h5>${t}</h5>${velden.map(([v, l, soort]) => `<div class="ir"><span>${esc(l || v)}${IVERPLICHT.includes(v) && !heeft(v) ? ' <b class="mis">ontbreekt</b>' : ''}</span><div>${waarde(v, soort)}</div></div>`).join('')}</div>`).join('')
+    + (overig.length ? `<div class="igroep"><h5>Overig</h5>${overig.map(v => `<div class="ir"><span>${esc(v)}</span><div>${waarde(v)}</div></div>`).join('')}</div>` : '');
+  const status = mist.length ? `<div class="istatus warn">⚠️ Ingeleverd op ${d}, maar er ontbreekt nog iets: ${mist.map(label).map(esc).join(', ')}</div>` : `<div class="istatus ok">✅ Ingeleverd op ${d} en compleet</div>`;
+  return `<details class="intake"${open ? ' open' : ''}><summary>Intake van ${d}</summary>${status}${groepen}</details>`;
+}
+async function laadThumbs() {
+  for (const t of document.querySelectorAll('[data-thumb]:not(.geladen)')) {
+    t.classList.add('geladen');
+    const r = await sb.storage.from('intake').createSignedUrl(t.dataset.thumb, 3600);
+    if (!r.error) t.style.backgroundImage = `url("${r.data.signedUrl}")`;
+  }
 }
 document.addEventListener('click', async e => {
   const b = e.target.closest('[data-bestand],#btnIntakeLink'); if (!b) return;
