@@ -63,6 +63,16 @@ header.top { display: flex; align-items: center; justify-content: space-between;
 .tabs { display: flex; gap: 4px; padding: 4px; margin-bottom: 18px; background: var(--surface2); border-radius: 12px; width: fit-content; max-width: 100% }
 .tabs button { min-height: 38px; padding: 0 16px; border: 0; border-radius: 9px; background: transparent; font-weight: 600; font-size: 14px; color: var(--mut) }
 .tabs button.on { background: var(--surface); color: var(--fg); box-shadow: var(--shadow) }
+#mLijst .mpag { border: 0; padding: 0; background: none; margin: 0 }
+.vgl { display: grid; gap: 16px }
+.vgl .stap > div:first-child { font-weight: 600; font-size: 14px; margin-bottom: 6px }
+.vgl .rij { display: grid; grid-template-columns: 110px 1fr 46px; gap: 10px; align-items: center; font-size: 13px; margin-bottom: 4px }
+.vgl .rij .bar { height: 14px; border-radius: 5px; background: var(--surface2); overflow: hidden }
+.vgl .rij .bar i { display: block; height: 100%; border-radius: 5px }
+.vgl .rij b { text-align: right; font-variant-numeric: tabular-nums }
+.vgl .rij.top b { color: var(--ok) }
+.vleg { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12.5px; color: var(--mut); margin-bottom: 14px }
+.vleg i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 5px; vertical-align: -1px }
 .mcard { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px; margin-bottom: 14px; min-width: 0 }
 .mcard h3, .msec { margin: 0 0 12px; font-family: var(--display); font-size: 16px }
 .msec { margin: 8px 0 12px }
@@ -246,7 +256,7 @@ header.top { display: flex; align-items: center; justify-content: space-between;
         <div class="mcard"><h3>Bronnen</h3><div id="mBron"></div><p class="hint" style="margin:10px 0 0">Zet <b>?utm_source=facebook</b> achter je advertentielink om bronnen te herkennen.</p></div>
       </div>
       <h3 class="msec">Waar haken ze af?</h3>
-      <div id="mLijst" class="mgrid"><div class="hint">Laden…</div></div>
+      <div class="mcard"><div class="mtool" id="mAfTabs"></div><div id="mLijst"><div class="hint">Laden…</div></div></div>
     </div>
   </div>
 </div>
@@ -518,18 +528,43 @@ async function laadMeting() {
   // bronnen
   const br = e.bronnen || [], bt = br.reduce((a, q) => a + q.n, 0);
   $('#mBron').innerHTML = br.length ? br.map(q => `<div class="mbron"><span>${esc(q.bron)}</span><b>${pct(q.n, bt)}%</b><span class="bar"><i style="width:${pct(q.n, bt)}%"></i></span></div>`).join('') : '<div class="hint">Nog geen bronnen.</div>';
-  // funnel per pagina
-  if (!d.length) { $('#mLijst').innerHTML = '<div class="hint">Nog geen bezoekers in deze periode.</div>'; return }
-  $('#mLijst').innerHTML = d.map(p => {
-    const n = p.bezoekers;
-    const blokken = (p.blokken || []).map(b => `<div class="mrow"><span class="lbl">${esc(b.blok.replace(/^\d+\s/, ''))}</span><span class="pct">${pct(b.n, n)}%</span><span class="bar"><i style="width:${pct(b.n, n)}%"></i></span></div>`).join('');
-    const kliks = (p.kliks || []).map(k => `<div><span>${esc(k.klik === 'FORMULIER' ? 'Formulier verstuurd (poging)' : k.klik)}</span><b>${k.n}</b></div>`).join('');
-    return `<div class="mpag"><h3>${esc(pagNaam(p.pagina))}</h3>
-      <div class="mkpi"><span><b>${n}</b> bezoekers</span><span><b>${tijd(p.seconden)}</b> gem. tijd</span><span><b>${p.mobiel}%</b> mobiel</span><span class="conv"><b>${p.verzonden}</b> aanvragen (${pct(p.verzonden, n)}%)</span></div>
-      ${blokken || '<div class="hint">Nog geen blokken gezien.</div>'}
-      ${kliks ? `<div class="mkl"><div style="font-weight:600;color:var(--fg)">Meest geklikt</div>${kliks}</div>` : ''}</div>`;
-  }).join('');
+  mData = d; if (mAf !== 'vgl' && !d.some(p => p.pagina === mAf)) mAf = (d[0] || {}).pagina || 'vgl';
+  toonAfhaken();
 }
+let mData = [], mAf = null;
+const KLEUR = ['var(--ac)', '#f59e0b', '#a855f7', '#14b8a6', '#ef4444'];
+function kaart(p) {
+  const n = p.bezoekers;
+  const blokken = (p.blokken || []).slice().sort((a, b) => a.blok.localeCompare(b.blok, 'nl', { numeric: true })).map(b => `<div class="mrow"><span class="lbl">${esc(b.blok.replace(/^\d+\s/, ''))}</span><span class="pct">${pct(b.n, n)}%</span><span class="bar"><i style="width:${pct(b.n, n)}%"></i></span></div>`).join('');
+  const kliks = (p.kliks || []).map(k => `<div><span>${esc(k.klik === 'FORMULIER' ? 'Formulier verstuurd (poging)' : k.klik)}</span><b>${k.n}</b></div>`).join('');
+  return `<div class="mpag"><div class="mkpi"><span><b>${n}</b> bezoekers</span><span><b>${tijd(p.seconden)}</b> gem. tijd</span><span><b>${p.mobiel}%</b> mobiel</span><span class="conv"><b>${p.verzonden}</b> aanvragen (${pct(p.verzonden, n)}%)</span></div>
+    ${blokken || '<div class="hint">Nog geen blokken gezien.</div>'}
+    ${kliks ? `<div class="mkl"><div style="font-weight:600;color:var(--fg)">Meest geklikt</div>${kliks}</div>` : ''}</div>`;
+}
+function vergelijking(d) {
+  const zoek = (p, re) => { const b = (p.blokken || []).find(q => re.test(q.blok.replace(/^\d+\s/, ''))); return b ? pct(b.n, p.bezoekers) : null };
+  const stappen = [
+    ['Lazen verder dan het begin', p => zoek(p, /herkenbaar|reviews|wat je krijgt/i)],
+    ['Zagen de demo', p => zoek(p, /demo|zo gaat het/i)],
+    ['Zagen de prijs', p => zoek(p, /^prijs/i)],
+    ['Kwamen bij het formulier', p => zoek(p, /formulier/i)],
+    ['Vroegen een offerte aan', p => pct(p.verzonden, p.bezoekers)],
+  ];
+  const leg = '<div class="vleg">' + d.map((p, i) => `<span><i style="background:${KLEUR[i % KLEUR.length]}"></i>${esc(pagNaam(p.pagina))} (${p.bezoekers})</span>`).join('') + '</div>';
+  return leg + '<div class="vgl">' + stappen.map(([t, f]) => {
+    const w = d.map(f), best = Math.max(...w.filter(v => v != null), -1);
+    return `<div class="stap"><div>${t}</div>` + d.map((p, i) => `<div class="rij${w[i] === best && best > 0 ? ' top' : ''}"><span>${esc(pagNaam(p.pagina))}</span><span class="bar"><i style="width:${w[i] || 0}%;background:${KLEUR[i % KLEUR.length]}"></i></span><b>${w[i] == null ? '–' : w[i] + '%'}</b></div>`).join('') + '</div>';
+  }).join('') + '</div>';
+}
+function toonAfhaken() {
+  const d = mData;
+  $('#mAfTabs').innerHTML = d.map(p => `<button type="button" data-p="${esc(p.pagina)}"${p.pagina === mAf ? ' class="on"' : ''}>${esc(pagNaam(p.pagina))}</button>`).join('') +
+    (d.length > 1 ? `<button type="button" data-p="vgl"${mAf === 'vgl' ? ' class="on"' : ''}>⚖️ Vergelijking</button>` : '');
+  if (!d.length) { $('#mLijst').innerHTML = '<div class="hint">Nog geen bezoekers in deze periode.</div>'; return }
+  if (mAf === 'vgl' && d.length < 2) mAf = d[0].pagina;
+  $('#mLijst').innerHTML = mAf === 'vgl' ? vergelijking(d) : kaart(d.find(p => p.pagina === mAf));
+}
+$('#mAfTabs').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; mAf = b.dataset.p; toonAfhaken() });
 $('#mDagen').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; mDagen = +b.dataset.d; document.querySelectorAll('#mDagen button').forEach(x => x.classList.toggle('on', x === b)); laadMeting() });
 
 // ---------- inloggen & laden ----------
