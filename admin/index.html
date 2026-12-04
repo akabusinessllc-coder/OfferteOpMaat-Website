@@ -73,6 +73,12 @@ header.top { display: flex; align-items: center; justify-content: space-between;
 .vgl .rij.top b { color: var(--ok) }
 .vleg { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12.5px; color: var(--mut); margin-bottom: 14px }
 .vleg i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 5px; vertical-align: -1px }
+.lgroep { margin-bottom: 24px } .lgroep h3 { margin: 0 0 4px; font-family: var(--display); font-size: 16px } .lgroep > p { margin: 0 0 10px; color: var(--mut); font-size: 13.5px }
+.lrij { display: flex; align-items: center; gap: 12px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; margin-bottom: 8px }
+.lrij .lt { flex: 1; min-width: 0 } .lrij .lt b { display: block; font-size: 15px } .lrij .lt span { display: block; color: var(--mut2); font-size: 12.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+.lrij .lk a.btn { text-decoration: none; color: inherit; display: inline-flex; align-items: center }
+.lrij .lk { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end }
+@media (max-width: 640px) { .lrij { flex-direction: column; align-items: stretch } .lrij .lk { justify-content: flex-start } }
 .mcard { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px; margin-bottom: 14px; min-width: 0 }
 .mcard h3, .msec { margin: 0 0 12px; font-family: var(--display); font-size: 16px }
 .msec { margin: 8px 0 12px }
@@ -224,6 +230,7 @@ header.top { display: flex; align-items: center; justify-content: space-between;
     <nav class="tabs" id="tabs" role="tablist" aria-label="Afdelingen">
       <button type="button" role="tab" data-tab="klanten" class="on">👥 Klanten</button>
       <button type="button" role="tab" data-tab="bezoekers">📊 Bezoekers</button>
+      <button type="button" role="tab" data-tab="links">🔗 Links</button>
     </nav>
     <div id="tabKlanten">
     <section class="stats" aria-label="Overzicht">
@@ -241,6 +248,7 @@ header.top { display: flex; align-items: center; justify-content: space-between;
     <div id="lijst"><div class="empty"><h2>Klanten laden…</h2>Even geduld, je klantenbestand wordt opgehaald.</div></div>
     <p class="note" id="note"></p>
     </div>
+    <div id="tabLinks" hidden><div id="lBank"></div></div>
     <div id="tabBezoekers" hidden>
       <div class="mtool" id="mDagen"><button type="button" data-d="1">Vandaag</button><button type="button" data-d="7" class="on">7 dagen</button><button type="button" data-d="30">30 dagen</button><button type="button" data-d="90">90 dagen</button></div>
       <section class="stats" aria-label="Bezoekers overzicht">
@@ -496,13 +504,40 @@ document.addEventListener('click', async e => {
 // ---------- afdelingen (tabbladen) ----------
 let tab = 'klanten';
 function toonTab(t) {
-  tab = t === 'bezoekers' ? 'bezoekers' : 'klanten';
+  tab = ['bezoekers', 'links'].includes(t) ? t : 'klanten';
   document.querySelectorAll('#tabs button').forEach(b => { const on = b.dataset.tab === tab; b.classList.toggle('on', on); b.setAttribute('aria-selected', on) });
-  $('#tabKlanten').hidden = tab !== 'klanten'; $('#tabBezoekers').hidden = tab !== 'bezoekers';
+  $('#tabKlanten').hidden = tab !== 'klanten'; $('#tabBezoekers').hidden = tab !== 'bezoekers'; $('#tabLinks').hidden = tab !== 'links';
   $('#btnNieuw').hidden = tab !== 'klanten' || !magSchrijven;
   try { localStorage.setItem('oomTab', tab) } catch {}
   if (tab === 'bezoekers') laadMeting();
+  if (tab === 'links') toonLinks();
 }
+
+// ---------- linkbank ----------
+const WEB = 'https://offertesopmaat.com';
+function toonLinks() {
+  const rij = (naam, uitleg, url, extra = '') => `<div class="lrij"><div class="lt"><b>${esc(naam)}</b><span>${esc(uitleg)}</span><span>${esc(url.replace('https://', ''))}</span></div><div class="lk">${extra}<button class="btn small" type="button" data-link="${esc(url)}">Kopieer</button><a class="btn small" href="${esc(url)}" target="_blank" rel="noopener">Open</a></div></div>`;
+  const fb = url => `<button class="btn small" type="button" data-link="${esc(url + '?utm_source=facebook')}">Kopieer voor Facebook-ad</button>`;
+  const groep = (t, uitleg, rijen) => `<div class="lgroep"><h3>${t}</h3><p>${uitleg}</p>${rijen}</div>`;
+  const metApp = klanten.filter(k => k.slug && apps[k.slug]).sort((a, b) => (a.bedrijf || '').localeCompare(b.bedrijf || ''));
+  $('#lBank').innerHTML =
+    groep('🌐 Website', 'Wat bezoekers zien.',
+      rij('Hoofdsite', 'De homepage', WEB + '/') +
+      rij('Landingspagina: Excel', 'Angle: nog steeds aan het klooien met Excel?', WEB + '/excel/', fb(WEB + '/excel/')) +
+      rij('Landingspagina: Stilte', 'Angle: goed gesprek, daarna radiostilte', WEB + '/stilte/', fb(WEB + '/stilte/'))) +
+    groep('📨 Na de aanvraag', 'Pagina\'s waar klanten na hun aanvraag terechtkomen.',
+      rij('Bedankpagina', 'Komt na het versturen van het formulier', WEB + '/bedankt/') +
+      rij('Intakeformulier', 'Stuur je naar de klant na de betaling', WEB + '/intake/')) +
+    groep('📦 Klanten', 'Per klant de afleverpagina (die stuur je naar de klant) en de offerte-app.',
+      metApp.length ? metApp.map(k => { const u = SITE + k.slug; return rij(k.bedrijf || k.slug, 'Afleverpagina', u + '/klaar.html#k=' + apps[k.slug]) + rij(k.bedrijf || k.slug, 'Offerte-app', u + '/#k=' + apps[k.slug]) }).join('') : '<p class="hint">Nog geen klanten met een offerte-app.</p>') +
+    groep('🔒 Intern', 'Alleen voor jou.',
+      rij('Admin', 'Dit dashboard', WEB + '/admin/') +
+      rij('Oude hoofdsite (v2)', 'Eerdere versie, niet vindbaar in Google', WEB + '/v2/'));
+}
+$('#lBank').addEventListener('click', async e => {
+  const b = e.target.closest('[data-link]'); if (!b) return;
+  try { await navigator.clipboard.writeText(b.dataset.link); toast('Gekopieerd') } catch { prompt('Kopieer deze link:', b.dataset.link) }
+});
 $('#tabs').addEventListener('click', e => { const b = e.target.closest('button[data-tab]'); if (b) toonTab(b.dataset.tab) });
 
 // ---------- bezoekersmeting ----------
