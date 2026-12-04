@@ -60,6 +60,29 @@ header.top { display: flex; align-items: center; justify-content: space-between;
 .st .l { font-size: 13px; color: var(--mut) }
 .st.alert .n { color: var(--bad) }
 
+.meet { margin-bottom: 18px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px }
+.meet > summary { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 16px; cursor: pointer; font-family: var(--display); font-weight: 700; font-size: 16px }
+.meet > summary::-webkit-details-marker { display: none }
+.meet > summary::after { content: "▾"; color: var(--mut2); transition: transform .2s }
+.meet[open] > summary::after { transform: rotate(180deg) }
+.meet .mbody { padding: 0 16px 16px }
+.meet .mtool { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px }
+.meet .mtool button { min-height: 32px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); font-size: 13px; font-weight: 600 }
+.meet .mtool button.on { background: var(--ac); border-color: var(--ac); color: #fff }
+.mgrid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)) }
+.mpag { border: 1px solid var(--line); border-radius: 12px; padding: 14px; background: var(--bg) }
+.mpag h3 { margin: 0; font-family: var(--display); font-size: 17px }
+.mkpi { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 6px 0 12px; font-size: 13px; color: var(--mut) }
+.mkpi b { color: var(--fg); font-variant-numeric: tabular-nums }
+.mkpi .conv b { color: var(--ok) }
+.mrow { display: grid; grid-template-columns: minmax(0, 1fr) 44px; gap: 4px 10px; align-items: center; font-size: 13px; margin-bottom: 6px }
+.mrow .lbl { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--mut) }
+.mrow .pct { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums }
+.mrow .bar { grid-column: 1 / -1; height: 6px; border-radius: 999px; background: var(--surface2); overflow: hidden }
+.mrow .bar i { display: block; height: 100%; background: var(--ac); border-radius: 999px }
+.mkl { margin: 12px 0 0; padding-top: 10px; border-top: 1px solid var(--line); font-size: 13px; color: var(--mut) }
+.mkl div { display: flex; justify-content: space-between; gap: 10px; padding: 2px 0 }
+.mkl b { color: var(--fg); font-variant-numeric: tabular-nums }
 .alerts { display: grid; gap: 8px; margin-bottom: 16px }
 .alertrow { display: flex; gap: 10px; align-items: center; padding: 10px 14px; border-radius: 12px; background: var(--bad-soft); color: var(--bad); font-weight: 600; font-size: 14px; border: 0; text-align: left; width: 100% }
 .alertrow.warn { background: var(--warn-soft); color: var(--warn) }
@@ -167,6 +190,13 @@ header.top { display: flex; align-items: center; justify-content: space-between;
       <div class="st"><div class="n" id="sPunten">–</div><div class="l">Open bijschaafpunten</div></div>
       <div class="st"><div class="n" id="sOmzet">–</div><div class="l">Omzet (betaald)</div></div>
     </section>
+    <details class="meet" id="meet">
+      <summary>📊 Bezoekers per pagina</summary>
+      <div class="mbody">
+        <div class="mtool" id="mDagen"><button type="button" data-d="1">Vandaag</button><button type="button" data-d="7" class="on">7 dagen</button><button type="button" data-d="30">30 dagen</button><button type="button" data-d="90">90 dagen</button></div>
+        <div id="mLijst" class="hint">Laden…</div>
+      </div>
+    </details>
     <div class="alerts" id="alerts"></div>
     <div class="toolbar">
       <input class="search" id="zoek" type="search" placeholder="Zoek op bedrijf, naam, e-mail, telefoon of plaats" aria-label="Zoeken">
@@ -408,6 +438,29 @@ document.addEventListener('click', async e => {
   else if (t.id === 'btnUit') { await sb.auth.signOut(); location.reload() }
 });
 
+
+// ---------- bezoekersmeting ----------
+let mDagen = 7;
+const pct = (a, b) => b ? Math.round(100 * a / b) : 0;
+async function laadMeting() {
+  $('#mLijst').textContent = 'Laden…';
+  const r = await sb.rpc('admin_bezoeken', { p_dagen: mDagen });
+  if (r.error) { $('#mLijst').textContent = 'Kon de bezoekers niet laden.'; return }
+  const d = r.data || [];
+  if (!d.length) { $('#mLijst').textContent = 'Nog geen bezoekers in deze periode.'; return }
+  $('#mLijst').className = 'mgrid';
+  $('#mLijst').innerHTML = d.map(p => {
+    const n = p.bezoekers, m = Math.floor((p.seconden || 0) / 60), sec = (p.seconden || 0) % 60;
+    const blokken = (p.blokken || []).map(b => `<div class="mrow"><span class="lbl">${esc(b.blok.replace(/^\d+\s/, ''))}</span><span class="pct">${pct(b.n, n)}%</span><span class="bar"><i style="width:${pct(b.n, n)}%"></i></span></div>`).join('');
+    const kliks = (p.kliks || []).map(k => `<div><span>${esc(k.klik === 'FORMULIER' ? 'Formulier verstuurd (poging)' : k.klik)}</span><b>${k.n}</b></div>`).join('');
+    return `<div class="mpag"><h3>${esc(p.pagina === '/' ? 'Hoofdsite' : p.pagina)}</h3>
+      <div class="mkpi"><span><b>${n}</b> bezoekers</span><span><b>${m}:${String(sec).padStart(2, '0')}</b> gem. tijd</span><span><b>${p.mobiel}%</b> mobiel</span><span class="conv"><b>${p.verzonden}</b> aanvragen (${pct(p.verzonden, n)}%)</span></div>
+      ${blokken || '<div class="hint">Nog geen blokken gezien.</div>'}
+      ${kliks ? `<div class="mkl"><div style="font-weight:600;color:var(--fg)">Meest geklikt</div>${kliks}</div>` : ''}</div>`;
+  }).join('');
+}
+$('#meet').addEventListener('toggle', () => { if ($('#meet').open) laadMeting() });
+$('#mDagen').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; mDagen = +b.dataset.d; document.querySelectorAll('#mDagen button').forEach(x => x.classList.toggle('on', x === b)); laadMeting() });
 // ---------- inloggen & laden ----------
 async function laad() {
   const [kr, ar] = await Promise.all([sb.from('klanten').select('id,data'), sb.from('apps').select('slug,sleutel')]);
