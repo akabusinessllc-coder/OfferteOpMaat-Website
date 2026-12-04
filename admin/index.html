@@ -79,6 +79,14 @@ header.top { display: flex; align-items: center; justify-content: space-between;
 .lrij .lk a.btn { text-decoration: none; color: inherit; display: inline-flex; align-items: center }
 .lrij .lk { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end }
 @media (max-width: 640px) { .lrij { flex-direction: column; align-items: stretch } .lrij .lk { justify-content: flex-start } }
+.intake { border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; margin-bottom: 10px; background: var(--surface) }
+.intake > summary { cursor: pointer; font-weight: 600 }
+.ibest { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 4px }
+.ilijst { margin-top: 10px }
+.ir { display: grid; grid-template-columns: 38% 1fr; gap: 10px; padding: 8px 0; border-top: 1px solid var(--line); font-size: 13.5px }
+.ir > span { color: var(--mut) } .ir > div { overflow-wrap: anywhere }
+.ir .kl { display: inline-block; width: 14px; height: 14px; border-radius: 4px; margin-right: 6px; vertical-align: -2px; border: 1px solid var(--line) }
+@media (max-width: 560px) { .ir { grid-template-columns: 1fr; gap: 2px } }
 .mcard { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px; margin-bottom: 14px; min-width: 0 }
 .mcard h3, .msec { margin: 0 0 12px; font-family: var(--display); font-size: 16px }
 .msec { margin: 8px 0 12px }
@@ -288,7 +296,7 @@ const STATUSSEN = [
 const ST = Object.fromEntries(STATUSSEN.map(s => [s.k, s]));
 const DATUMS = [['aanvraag', 'Aanvraag binnen'], ['gesprek', 'Gesprek'], ['betaald', 'Betaald'], ['intake', 'Intake binnen'], ['opgeleverd', 'Opgeleverd']];
 
-let sb = null, apps = {}, klanten = [], filter = 'alle', zoek = '', openId = null, magSchrijven = false, geladen = false;
+let sb = null, intakes = [], apps = {}, klanten = [], filter = 'alle', zoek = '', openId = null, magSchrijven = false, geladen = false;
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const vandaag = () => new Date().toISOString().slice(0, 10);
@@ -379,6 +387,7 @@ function renderPaneel(volledig) {
           ${veld('email', 'E-mail', 'email')}${veld('plaats', 'Plaats')}${veld('branche', 'Type bedrijf / specialiteit', 'text', true)}${veld('website', 'Website', 'url', true)}
         </div>
       </div>
+      <div class="sec"><h4>Intake</h4><div id="intakeBlok">${intakeBlok(k)}</div></div>
       <div class="sec"><h4>Oplevering</h4>
         <div class="fields">${veld('slug', 'App-code (map op de site)', 'text', true)}</div>
         ${appBlok(k)}
@@ -476,6 +485,34 @@ async function nieuweKlant() {
   try { const r = await sb.from('klanten').insert({ id, data: k }); if (r.error) throw r.error; klanten.push({ id, ...k }); openPaneel(id); setTimeout(() => $('#v-bedrijf')?.focus(), 50) }
   catch (e) { toast(e?.code === 'quota_exceeded' ? 'Opslag is vol.' : 'Aanmaken mislukt. Probeer het opnieuw.') }
 }
+
+// ---------- intake per klant ----------
+const NETTE = { email: 'E-mail', 'Link fotos': "Link naar meer foto's" };
+function intakeBlok(k) {
+  const lijst = intakes.filter(i => i.klant_id === k.id);
+  const link = k.intakeCode ? 'https://offertesopmaat.com/intake/?k=' + k.intakeCode : '';
+  const linkRij = link ? `<div class="f full"><label>Intake-link voor deze klant</label><div class="copyrow"><input readonly value="${esc(link)}" id="cp-intake" aria-label="Intake-link"><button class="btn small" type="button" data-kopieer="cp-intake">Kopieer</button></div></div>`
+    : (magSchrijven ? `<button class="btn small pri" type="button" id="btnIntakeLink">Maak intake-link voor deze klant</button>` : '');
+  if (!lijst.length) return `<p class="hint">Nog geen intake binnen. Stuur na de call deze link; de ingevulde intake verschijnt dan hier.</p><div class="fields">${linkRij}</div>`;
+  return lijst.map((i, n) => {
+    const d = new Date(i.t).toLocaleString('nl-NL', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' });
+    const rijen = Object.entries(i.data || {}).map(([v, w]) => `<div class="ir"><span>${esc(NETTE[v] || v)}</span><div>${/^#[0-9a-f]{6}$/i.test(w) ? `<i class="kl" style="background:${w}"></i>` : ''}${esc(w).replace(/\n/g, '<br>')}</div></div>`).join('');
+    const best = (i.bestanden || []).map(b => `<button class="btn small" type="button" data-bestand="${esc(b.pad)}">📎 ${esc(b.veld)}: ${esc(b.naam)}</button>`).join('');
+    return `<details class="intake"${n === 0 ? ' open' : ''}><summary>Intake van ${d}</summary>${best ? `<div class="ibest">${best}</div>` : ''}<div class="ilijst">${rijen}</div></details>`;
+  }).join('') + (link ? `<details class="intake"><summary>Intake-link</summary><div class="fields">${linkRij}</div></details>` : '');
+}
+document.addEventListener('click', async e => {
+  const b = e.target.closest('[data-bestand],#btnIntakeLink'); if (!b) return;
+  if (b.id === 'btnIntakeLink') {
+    const k = klant(openId); if (!k) return;
+    const code = [...crypto.getRandomValues(new Uint8Array(8))].map(x => 'abcdefghjkmnpqrstuvwxyz23456789'[x % 31]).join('');
+    await schrijf(k.id, { intakeCode: code }); $('#intakeBlok').innerHTML = intakeBlok(k); toast('Intake-link gemaakt'); return;
+  }
+  const w = window.open('', '_blank');
+  const r = await sb.storage.from('intake').createSignedUrl(b.dataset.bestand, 3600);
+  if (r.error) { w && w.close(); toast('Bestand openen mislukt'); return }
+  if (w) w.location = r.data.signedUrl; else location.href = r.data.signedUrl;
+});
 
 // ---------- app-links per klant ----------
 const SITE = 'https://offertesopmaat.com/app/';
@@ -603,7 +640,8 @@ $('#mDagen').addEventListener('click', e => { const b = e.target.closest('button
 
 // ---------- inloggen & laden ----------
 async function laad() {
-  const [kr, ar] = await Promise.all([sb.from('klanten').select('id,data'), sb.from('apps').select('slug,sleutel')]);
+  const [kr, ar, ir] = await Promise.all([sb.from('klanten').select('id,data'), sb.from('apps').select('slug,sleutel'), sb.rpc('admin_intakes')]);
+  intakes = ir.error ? [] : (ir.data || []);
   if (kr.error) throw kr.error;
   klanten = (kr.data || []).map(r => ({ id: r.id, ...r.data }));
   apps = Object.fromEntries((ar.data || []).map(a => [a.slug, a.sleutel]));
