@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>OfferteOpMaat | Je bent vakman. Geen Excel-expert.</title>
+<meta name="description" content="Stop met kopiëren, rekenen en opmaken in Excel of Word. Je eigen offerte in jouw huisstijl, in 5 minuten ingevuld. De bedragen rekenen zichzelf uit.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" as="image" href="/assets/9b978437.webp">
+<style>
+@font-face {
+  font-family: 'Archivo';
+  font-style: normal;
+  font-weight: 400;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url("/assets/8beac17a.woff2") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Archivo';
+  font-style: normal;
+  font-weight: 400;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url("/assets/b24b29f1.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Archivo';
+  font-style: normal;
+  font-weight: 400;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url("/assets/7922d4a5.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Archivo';
+  font-style: normal;
+  font-weight: 500;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url("/assets/8beac17a.woff2") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Archivo';
+  font-style: normal;
+  font-weight: 500;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url("/assets/b24b29f1.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Archivo';
+  font-style: normal;
+  font-weight: 500;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url("/assets/7922d4a5.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Archivo';
+  font-style: normal;
+  font-weight: 600;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url("/assets/8beac17a.woff2") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Archivo';
+  font-style: normal;
+  font-weight: 600;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url("/assets/b24b29f1.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Archivo';
+  font-style: normal;
+  font-weight: 600;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url("/assets/7922d4a5.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/assets/2f24a6b5.woff2") format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/assets/1d61cfd5.woff2") format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* greek */
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/assets/e65968e5.woff2") format('woff2');
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/assets/fa32466c.woff2") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/assets/396d1565.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/assets/c24441c0.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/assets/2f24a6b5.woff2") format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/assets/1d61cfd5.woff2") format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* greek */
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/assets/e65968e5.woff2") format('woff2');
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/assets/fa32466c.woff2") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/assets/396d1565.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/assets/c24441c0.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/assets/2f24a6b5.woff2") format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/assets/1d61cfd5.woff2") format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* greek */
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/assets/e65968e5.woff2") format('woff2');
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/assets/fa32466c.woff2") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/assets/396d1565.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/assets/c24441c0.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url("/assets/2f24a6b5.woff2") format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url("/assets/1d61cfd5.woff2") format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* greek */
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url("/assets/e65968e5.woff2") format('woff2');
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url("/assets/fa32466c.woff2") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url("/assets/396d1565.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url("/assets/c24441c0.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+</style>
+<style>
+:root{--bg:oklch(0.15 0.018 265);--bg2:oklch(0.195 0.022 265);--line:oklch(0.27 0.025 265);--line2:oklch(0.34 0.03 265);--ac:oklch(0.62 0.19 255);--ac2:oklch(0.70 0.16 250);--mut:oklch(0.78 0.015 260);--mut2:oklch(0.66 0.015 260);--card:linear-gradient(180deg,oklch(0.235 0.03 262),oklch(0.19 0.024 265));--cardline:oklch(0.33 0.035 260);--geel:#f5b400}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;overflow-x:clip}
+body{margin:0;background:var(--bg);color:oklch(0.97 0.005 260);font-family:Archivo,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%;height:auto}
+a{color:var(--ac2);text-decoration:none}
+input,textarea,button{font:inherit;color:inherit}
+.bgfx{position:fixed;inset:0;z-index:-1;background:radial-gradient(900px 600px at 78% 12%,oklch(0.42 0.14 255/.35),transparent 70%),radial-gradient(700px 500px at 10% 90%,oklch(0.35 0.10 265/.25),transparent 70%),var(--bg)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(20px,4vw,48px)}
+header.top{display:flex;justify-content:center;padding:18px 0;border-bottom:1px solid var(--line)}
+.logo{display:inline-flex;align-items:center;gap:10px;color:#fff}
+.logo img{width:28px}
+.logo span{font-family:Manrope,sans-serif;font-weight:800;font-size:19px;letter-spacing:-.02em}
+.logo b{color:oklch(0.66 0.19 252);font-weight:800}
+.eyebrow{margin:0 0 16px;font-weight:600;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ac)}
+.eyebrow:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:9px;background:var(--ac);vertical-align:middle}
+h1,h2,h3{font-family:Manrope,sans-serif;text-wrap:pretty;margin:0}
+h2{font-weight:700;font-size:clamp(30px,3.8vw,46px);line-height:1.04;letter-spacing:-.03em}
+h3{font-weight:700;font-size:20px;line-height:1.2;letter-spacing:-.02em}
+.lead{font-size:clamp(17px,1.5vw,19px);line-height:1.6;color:var(--mut);text-wrap:pretty;margin:18px 0 0;max-width:52ch}
+section{padding:clamp(48px,7vw,92px) 0;border-top:1px solid var(--line)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 28px;border-radius:999px;border:0;background:var(--ac);color:#fff;font-weight:600;font-size:17px;cursor:pointer;box-shadow:0 16px 40px -16px oklch(0.62 0.19 255/.8);transition:transform .15s,background .15s;text-align:center}
+.btn:hover{background:var(--ac2);color:#fff;transform:translateY(-1px)}
+.btn svg{flex:none}
+.trust{margin:16px 0 0;font-weight:600;font-size:12.5px;letter-spacing:.02em;color:var(--mut2)}
+.trust i{font-style:normal;color:oklch(0.45 0.02 262);margin:0 6px}
+.card{background:var(--card);border:1px solid var(--cardline);border-radius:20px;box-shadow:inset 0 1px 0 oklch(1 0 0/.07),0 24px 48px -28px oklch(0 0 0/.8)}
+
+/* hero */
+.hero{display:grid;gap:40px;align-items:center;padding:clamp(30px,6vw,76px) 0 clamp(40px,6vw,72px);border:0}
+@media(min-width:900px){.hero{grid-template-columns:1.05fr .95fr;gap:64px}}
+.pill{display:inline-flex;align-items:center;gap:9px;margin:0 0 24px;padding:9px 16px;border-radius:999px;background:oklch(0.62 0.19 255/.14);border:1px solid oklch(0.62 0.19 255/.35);color:var(--ac2);font-weight:600;font-size:12px;letter-spacing:.04em}
+.pill:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--ac2)}
+.hero h1{font-weight:800;font-size:clamp(38px,5.2vw,66px);line-height:.98;letter-spacing:-.04em;max-width:17ch}
+.hero h1 em{font-style:normal;color:var(--ac)}
+.hero .btn{margin-top:28px}
+.stack{position:relative;max-width:440px;margin:0 auto;width:100%;padding:0 28px 30px 0}
+.stack .p{border-radius:10px;overflow:hidden;background:#fff;box-shadow:0 30px 60px -20px oklch(0 0 0/.75)}
+.stack .p2{position:absolute;top:22px;right:0;width:78%;transform:rotate(4deg);opacity:.9}
+.stack .p1{position:relative;width:84%;transform:rotate(-2deg);z-index:2}
+.chip{position:absolute;z-index:3;display:flex;align-items:center;gap:10px;padding:11px 15px;border-radius:14px;background:oklch(0.21 0.03 262/.92);border:1px solid var(--line2);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 18px 40px -14px oklch(0 0 0/.8);font-size:13px;line-height:1.25;white-space:nowrap}
+.chip b{display:block;font-family:Manrope,sans-serif;font-size:16px;color:#fff}
+.chip small{color:var(--mut2);font-size:11.5px}
+.chip .dot{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:oklch(0.62 0.19 255/.2);color:var(--ac2);flex:none}
+.chip.c1{left:-6px;bottom:6px}
+.chip.c2{right:-4px;top:38%}
+@media(max-width:420px){.chip.c2{display:none}}
+
+/* logos */
+.logos{display:grid;justify-items:center;gap:16px;padding:26px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.logos p{margin:0;font-size:13px;color:var(--mut2)}
+.logos div{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:16px clamp(20px,3.5vw,44px)}
+.logos img{height:36px;width:auto;max-width:160px;object-fit:contain}
+
+/* two-in-one */
+.duo{display:grid;gap:16px;margin-top:36px}
+@media(min-width:780px){.duo{grid-template-columns:1fr 1fr}}
+.duo .card{padding:28px 26px}
+.duo .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:oklch(0.62 0.19 255/.16);border:1px solid oklch(0.62 0.19 255/.35);color:var(--ac2);margin-bottom:18px}
+.duo p{margin:10px 0 0;color:var(--mut);line-height:1.6;font-size:16px}
+.duo ul{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:8px;font-size:15px;color:oklch(0.88 0.01 260)}
+.duo li{display:flex;gap:10px}
+.duo li:before{content:"✓";color:var(--ac2);font-weight:700}
+
+/* voor na */
+.vn{display:grid;gap:16px;margin-top:34px}
+@media(min-width:780px){.vn{grid-template-columns:1fr 1fr}}
+.vn .card{padding:14px;display:grid;gap:14px;align-content:start}
+.vn .na{border-color:oklch(0.62 0.19 255/.6);box-shadow:inset 0 1px 0 oklch(1 0 0/.07),0 30px 70px -30px oklch(0.55 0.2 258/.7)}
+.tagrow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:4px 4px 0;font-size:13px;color:var(--mut2)}
+.tag{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.tag.voor{background:oklch(0.58 0.17 25/.16);border:1px solid oklch(0.62 0.17 25/.35);color:oklch(0.80 0.09 25)}
+.tag.nax{background:var(--ac);color:#fff}
+.vn .view{height:clamp(420px,60vh,560px);border-radius:12px;overflow:hidden;background:#fff}
+.vn .view.scroll{overflow-y:auto;background:oklch(0.12 0.02 265);display:grid;gap:10px;align-content:start;-webkit-overflow-scrolling:touch}
+.vn .voorimg{padding-top:6%}
+.vn ul{list-style:none;margin:0;padding:0 4px 6px;display:grid;gap:8px;font-size:15px;line-height:1.45;color:var(--mut)}
+.vn li{display:flex;gap:10px}
+.vn .voor li:before{content:"✕";color:oklch(0.70 0.12 25);font-weight:700}
+.vn .na li:before{content:"✓";color:var(--ac2);font-weight:700}
+
+/* pages */
+.pages{scroll-padding-left:clamp(20px,4vw,48px);display:grid;grid-auto-flow:column;grid-auto-columns:min(78%,300px);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 18px;margin:34px calc(-1*clamp(20px,4vw,48px)) 0;padding-left:clamp(20px,4vw,48px);padding-right:clamp(20px,4vw,48px);scrollbar-width:none}
+.pages::-webkit-scrollbar{display:none}
+@media(min-width:1000px){.pages{grid-auto-flow:row;grid-template-columns:repeat(5,1fr);overflow:visible;margin:34px 0 0;padding:0}}
+.pg{scroll-snap-align:start;display:grid;gap:14px;align-content:start}
+.pg .shot{border-radius:12px;overflow:hidden;background:#fff;aspect-ratio:590/800;box-shadow:0 22px 44px -22px oklch(0 0 0/.8)}
+.pg .shot img{width:100%;height:100%;object-fit:cover;object-position:top}
+.pg .nr{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ac2)}
+.pg h3{font-size:17px;margin-top:4px}
+.pg p{margin:6px 0 0;font-size:14.5px;line-height:1.55;color:var(--mut)}
+.swipe{display:flex;align-items:center;gap:8px;margin-top:4px;font-size:12.5px;color:var(--mut2)}
+@media(min-width:1000px){.swipe{display:none}}
+
+/* demo */
+.demo{display:grid;gap:28px;margin-top:34px;align-items:start}
+@media(min-width:900px){.demo{grid-template-columns:1.15fr .85fr;gap:48px}}
+.sheet{background:#fff;color:#1d1d1f;border-radius:16px;padding:18px 16px 16px;box-shadow:0 30px 70px -30px oklch(0 0 0/.9);font-family:Archivo,sans-serif}
+.sheet .sh-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.sheet .sh-top b{font-family:Manrope,sans-serif;font-size:18px;letter-spacing:-.02em}
+.sheet .sh-top span{font-size:11px;color:#888;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.cat{border-radius:8px;overflow:hidden;border:1px solid #eee;margin-bottom:12px}
+.cat .ch{background:#151515;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:9px 12px}
+.row,.rh{display:grid;grid-template-columns:1fr 58px 84px 78px;gap:6px;align-items:center;padding:6px 10px;font-size:13px}
+.rh{font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#999;padding-top:8px;padding-bottom:2px}
+.rh span:nth-child(n+2),.row .r{text-align:right}
+.row{border-top:1px solid #f2f2f2}
+.row .oms{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#333}
+.row input{width:100%;min-width:0;border:1px solid #e3e3e3;border-radius:6px;padding:6px 6px;font-size:13px;text-align:right;background:#fafafa;color:#111;outline:none;transition:border-color .15s,background .15s}
+.row input:focus{border-color:var(--geel);background:#fffbeb}
+.row .r{font-weight:600;font-variant-numeric:tabular-nums;transition:color .3s}
+.row .r.flash,.sum .flash{color:#c98a00}
+.cat .ct{display:flex;justify-content:space-between;background:var(--geel);font-weight:700;font-size:12.5px;padding:8px 12px;font-variant-numeric:tabular-nums}
+.addrow{display:inline-flex;align-items:center;gap:6px;margin:8px 10px;padding:5px 10px;border:1px dashed #ccc;border-radius:6px;background:none;font-size:12px;color:#555;cursor:pointer}
+.addrow:hover{border-color:#999;color:#111}
+.sum{display:grid;gap:6px;margin-top:6px;padding:12px;border-radius:10px;background:#f6f6f6;font-size:14px;font-variant-numeric:tabular-nums}
+.sum div{display:flex;justify-content:space-between}
+.sum .tot{font-family:Manrope,sans-serif;font-weight:800;font-size:19px;padding-top:8px;border-top:1px solid #e2e2e2;margin-top:2px}
+.sheet-note{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:13px;color:var(--mut2)}
+.sheet-note .live{width:8px;height:8px;border-radius:50%;background:oklch(0.75 0.17 150);box-shadow:0 0 0 0 oklch(0.75 0.17 150/.6);animation:puls 1.8s infinite}
+@keyframes puls{70%{box-shadow:0 0 0 8px oklch(0.75 0.17 150/0)}100%{box-shadow:0 0 0 0 oklch(0.75 0.17 150/0)}}
+.checks{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.checks li{display:grid;grid-template-columns:28px 1fr;gap:12px;align-items:start;font-size:16px;line-height:1.45;color:oklch(0.9 0.01 260)}
+.checks li span{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:oklch(0.62 0.19 255/.16);color:var(--ac2);font-weight:700;font-size:14px}
+.checks small{display:block;color:var(--mut2);font-size:14px;margin-top:2px}
+.time{display:flex;align-items:center;gap:14px;margin-top:26px;padding:18px 20px}
+.time b{font-family:Manrope,sans-serif;font-size:34px;letter-spacing:-.03em;color:#fff;line-height:1}
+.time p{margin:0;color:var(--mut);font-size:14.5px;line-height:1.45}
+
+/* resultaten */
+.stats{display:grid;gap:16px;margin-top:34px}
+@media(min-width:780px){.stats{grid-template-columns:repeat(3,1fr)}}
+.stat{padding:26px}
+.stat .k{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--mut2)}
+.stat .v{font-family:Manrope,sans-serif;font-weight:800;font-size:clamp(44px,5vw,58px);letter-spacing:-.04em;line-height:1;margin:12px 0 10px;color:#fff}
+.stat .v em{font-style:normal;color:var(--ac2)}
+.stat p{margin:0;color:var(--mut);font-size:15px;line-height:1.5}
+.quotes{display:grid;gap:16px;margin-top:16px}
+@media(min-width:780px){.quotes{grid-template-columns:1fr 1fr}}
+blockquote{margin:0;padding:28px 28px 24px}
+blockquote p{margin:0;font-size:clamp(18px,1.8vw,21px);font-weight:500;line-height:1.4;letter-spacing:-.015em}
+blockquote p:before{content:"“";display:block;font-size:34px;line-height:.6;color:var(--ac);margin-bottom:12px}
+blockquote footer{margin-top:18px;font-size:12.5px;font-weight:600;color:var(--mut2)}
+
+.statband{display:grid;gap:0;margin-top:34px;border-radius:22px;overflow:hidden;background:linear-gradient(135deg,oklch(0.60 0.20 256),oklch(0.50 0.19 262));box-shadow:0 30px 70px -30px oklch(0.55 0.2 258/.8)}
+@media(min-width:780px){.statband{grid-template-columns:repeat(3,1fr)}}
+.statband .st{padding:34px 30px 32px;color:#fff;border-bottom:1px solid oklch(1 0 0/.2)}
+.statband .st:last-child{border:0}
+@media(min-width:780px){.statband .st{border-bottom:0;border-right:1px solid oklch(1 0 0/.2)}}
+.statband .v{font-family:Manrope,sans-serif;font-weight:800;font-size:clamp(56px,6vw,76px);line-height:.95;letter-spacing:-.045em}
+.statband .k{margin-top:14px;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:oklch(1 0 0/.75)}
+.statband p{margin:8px 0 0;font-size:16px;line-height:1.5;color:#fff}
+/* resultaten licht */
+.res{margin:0 calc(50% - 50vw);padding:clamp(56px,8vw,100px) 0;background:#f4f6fa;color:#10141c}
+.res-in{max-width:1180px;margin:0 auto;padding:0 clamp(20px,4vw,48px)}
+.res h2{color:#0d1220}
+.resgrid{display:grid;gap:18px;margin-top:34px}
+@media(min-width:860px){.resgrid{grid-template-columns:1fr 1fr}}
+.rcard{background:#fff;border-radius:22px;padding:30px 28px 26px;box-shadow:0 1px 0 #e4e8ef,0 30px 60px -40px rgba(20,30,60,.35)}
+.rtag{display:inline-block;padding:7px 12px;border-radius:999px;background:#eaf1ff;color:#1d5fd6;font-size:12px;font-weight:700;letter-spacing:.04em}
+.rbig{margin-top:18px;font-family:Manrope,sans-serif;font-weight:800;font-size:clamp(64px,8vw,92px);line-height:.9;letter-spacing:-.05em;color:#0d1220}
+.rbig span{color:#2f7bf5;font-weight:700}
+.rsub{margin-top:8px;font-size:17px;font-weight:600;color:#4a5263}
+.rrow{display:grid;grid-template-columns:64px 1fr;align-items:center;gap:12px;margin-top:18px}
+.rl{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#8a93a3}
+.cells{display:grid;grid-template-columns:repeat(12,1fr);gap:5px}
+.cells i{display:block;aspect-ratio:1;border-radius:5px;background:#e8ecf2;transition:background .35s ease,transform .35s ease;transition-delay:calc(var(--d)*70ms + 200ms)}
+.docs{display:grid;grid-template-columns:repeat(10,1fr);gap:5px}
+.docs i{display:block;aspect-ratio:3/4;border-radius:4px;background:#e8ecf2;position:relative;transition:background .35s ease,transform .35s ease;transition-delay:calc(var(--d)*60ms + 200ms)}
+.rv.in .c3 i:nth-child(-n+3),.rv.in .c12 i{background:#2f7bf5;transform:scale(1.04)}
+.rv.in .c3 i:nth-child(-n+3){background:#9db8e6}
+.rv.in .d6 i:nth-child(-n+6){background:#9db8e6}
+.rv.in .d10 i:nth-child(-n+10){background:#18a058}
+.rv.in .d10 i:nth-child(-n+10)::after,.rv.in .d6 i:nth-child(-n+6)::after{content:"✓";position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:11px;font-weight:800}
+.rnote{margin:20px 0 0;padding-top:16px;border-top:1px solid #eef1f5;font-size:15px;line-height:1.5;color:#4a5263}
+.res .quotes{margin-top:18px}
+.res blockquote{background:#0f1626;border-color:#0f1626;color:#fff}
+.rs2{display:grid;gap:18px;margin-top:34px}
+@media(min-width:780px){.rs2{grid-template-columns:1fr 1fr}}
+.rstat{background:#fff;border-radius:22px;padding:30px 30px 28px;box-shadow:0 1px 0 #e4e8ef,0 30px 60px -40px rgba(20,30,60,.35)}
+.rstat .rbig{margin:0}
+.rwhat{margin-top:10px;font-family:Manrope,sans-serif;font-weight:700;font-size:22px;color:#0d1220}
+.rwho{margin-top:6px;font-size:14.5px;color:#6b7383}
+.calc{display:grid;gap:28px;margin-top:18px;padding:32px 30px;border-radius:22px;background:#0d1426;color:#fff}
+@media(min-width:860px){.calc{grid-template-columns:.9fr 1.1fr;gap:44px;padding:40px}}
+.calc h3{font-size:26px;color:#fff}
+.csub{margin:6px 0 18px;color:#9aa6bd;font-size:15px}
+.calc label{display:grid;grid-template-columns:1fr auto;gap:8px 12px;margin-top:18px;font-size:15px;font-weight:600;color:#d6deea}
+.calc label b{color:#fff;font-family:Manrope,sans-serif;font-size:17px}
+.calc input[type=range]{grid-column:1/-1;width:100%;accent-color:#2f7bf5;height:28px}
+.cbig small{display:block;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#9aa6bd}
+.cbig span{display:block;margin-top:8px;font-family:Manrope,sans-serif;font-weight:800;font-size:clamp(48px,6.5vw,72px);letter-spacing:-.04em;line-height:1;color:#4ade80}
+.cbig em{display:block;margin-top:8px;font-style:normal;color:#d6deea;font-size:16px}
+.bars{display:grid;gap:12px;margin-top:26px}
+.cbar{display:grid;grid-template-columns:86px 1fr auto;align-items:center;gap:12px;font-size:14px;color:#9aa6bd}
+.cbar div{height:30px;border-radius:8px;background:#1b2540;overflow:hidden}
+.cbar i{display:block;height:100%;width:0;border-radius:8px;background:#55627e;transition:width .5s ease}
+.cbar.on i{background:linear-gradient(90deg,#2f7bf5,#4ade80)}
+.cbar b{font-family:Manrope,sans-serif;color:#fff;font-size:15px;min-width:96px;text-align:right}
+.cbar.on span{color:#fff;font-weight:700}
+.cnote{margin:18px 0 0;font-size:13px;line-height:1.5;color:#8390a8}
+.kpis{display:grid;margin-top:34px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+@media(min-width:780px){.kpis{grid-template-columns:1fr 1fr}.kpis>div+div{border-left:1px solid var(--line)}}
+.kpis>div{padding:28px 4px}
+@media(min-width:780px){.kpis>div{padding:32px 32px}.kpis>div:first-child{padding-left:0}}
+.kpis>div+div{border-top:1px solid var(--line)}
+@media(min-width:780px){.kpis>div+div{border-top:0}}
+.kv{font-family:Manrope,sans-serif;font-weight:800;font-size:clamp(52px,6vw,72px);letter-spacing:-.045em;line-height:1;color:#fff}
+.kl{margin-top:10px;font-size:18px;font-weight:600;color:oklch(0.92 0.01 260)}
+.kw{margin-top:4px;font-size:14px;color:var(--mut2)}
+.calc2{display:grid;gap:26px;margin-top:16px;padding:30px 28px}
+@media(min-width:860px){.calc2{grid-template-columns:1.1fr .9fr;gap:48px;padding:36px 40px;align-items:center}}
+.calc2 h3{margin-bottom:6px}
+.calc2 label{display:grid;grid-template-columns:1fr auto;gap:6px 12px;margin-top:18px;font-size:15px;font-weight:600;color:var(--mut)}
+.calc2 label b{color:#fff;font-family:Manrope,sans-serif}
+.calc2 input[type=range]{grid-column:1/-1;width:100%;accent-color:oklch(0.62 0.19 255);height:26px}
+.cout{padding-top:22px;border-top:1px solid var(--line)}
+@media(min-width:860px){.cout{padding:0 0 0 40px;border-top:0;border-left:1px solid var(--line)}}
+.cout small{display:block;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--mut2)}
+.cout span{display:block;margin-top:10px;font-family:Manrope,sans-serif;font-weight:800;font-size:clamp(44px,5.5vw,60px);letter-spacing:-.04em;line-height:1;color:#fff}
+.cout em{display:block;margin-top:8px;font-style:normal;font-size:16px;color:var(--ac2)}
+.cout p{margin:16px 0 0;font-size:13px;color:var(--mut2)}
+.proof{margin:0 calc(50% - 50vw);background:linear-gradient(120deg,oklch(0.58 0.21 258),oklch(0.48 0.2 265));position:relative;overflow:hidden}
+.proof:after{content:"";position:absolute;inset:0;background:radial-gradient(700px 400px at 85% 0%,oklch(1 0 0/.18),transparent 70%);pointer-events:none}
+.proof-in{position:relative;max-width:1180px;margin:0 auto;padding:clamp(48px,7vw,88px) clamp(20px,4vw,48px)}
+.ptag{margin:0;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:oklch(1 0 0/.8)}
+.pgrid{display:grid;gap:36px;margin-top:26px}
+@media(min-width:780px){.pgrid{grid-template-columns:1fr 1fr;gap:0}.pit+.pit{border-left:1px solid oklch(1 0 0/.28);padding-left:56px}}
+.pnum{font-family:Manrope,sans-serif;font-weight:800;font-size:clamp(84px,12vw,150px);line-height:.88;letter-spacing:-.055em;color:#fff}
+.pnum span{font-weight:600;margin:0 .08em;opacity:.7}
+.plbl{margin-top:14px;font-family:Manrope,sans-serif;font-weight:700;font-size:clamp(20px,2.2vw,26px);color:#fff}
+.pwho{margin-top:6px;font-size:15px;color:oklch(1 0 0/.78)}
+.story-in{max-width:640px;margin-top:6px}
+.story-in p{margin:0 0 18px;font-size:clamp(18px,1.7vw,21px);line-height:1.6;color:var(--mut)}
+.story-in .beat{color:#fff;font-weight:600}
+.story-in .punch{margin:28px 0 0;padding-left:18px;border-left:3px solid var(--ac);font-family:Manrope,sans-serif;font-weight:700;font-size:clamp(22px,2.4vw,28px);line-height:1.3;letter-spacing:-.02em;color:#fff}
+.midcta{margin-top:36px;padding:34px 24px;border-radius:20px;border:1px solid var(--line2);background:oklch(0.19 0.024 265/.6);text-align:center}
+.midcta h3{font-size:clamp(22px,2.4vw,28px)}
+.midcta p{margin:10px auto 0;max-width:46ch;color:var(--mut);font-size:16px;line-height:1.55}
+.midcta .btn{margin-top:22px}
+.midcta small{display:block;margin-top:14px;font-size:13px;color:var(--mut2)}
+/* voorbeelden */
+.ex{display:grid;gap:14px;margin-top:34px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.ex figure{margin:0;border-radius:18px;overflow:hidden;position:relative;aspect-ratio:4/5;background:var(--bg2)}
+.ex img{width:100%;height:100%;object-fit:cover}
+.ex figcaption{position:absolute;left:12px;bottom:12px;padding:8px 13px;border-radius:999px;background:oklch(0.15 0.02 265/.85);backdrop-filter:blur(8px);font-size:13px;font-weight:600}
+.ex figcaption span{color:var(--mut2);font-weight:500}
+
+/* prijs */
+.price{display:grid;gap:28px;padding:clamp(26px,4vw,48px);margin-top:34px;border-color:oklch(0.62 0.19 255/.5)}
+@media(min-width:860px){.price{grid-template-columns:.9fr 1.1fr;align-items:center}}
+.price .amt{font-family:Manrope,sans-serif;font-weight:800;font-size:clamp(64px,8vw,96px);letter-spacing:-.05em;line-height:.9}
+.price .amt small{font-size:18px;letter-spacing:0;font-weight:600;color:var(--mut2);margin-left:8px}
+.price .sub{margin:14px 0 0;color:var(--mut);font-size:16px;line-height:1.55}
+.price .btn{width:100%}
+@media(min-width:860px){.price .btn{width:auto}}
+.price ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.price li{display:flex;gap:12px;font-size:16px;line-height:1.4}
+.price li:before{content:"✓";flex:none;width:24px;height:24px;border-radius:7px;display:grid;place-items:center;background:var(--ac);color:#fff;font-size:13px;font-weight:700}
+
+.price.card{background:#fff;border:0;color:#14171c;box-shadow:0 40px 90px -40px oklch(0 0 0/.9)}
+.price .amt{color:#0f1420}.price .amt small{color:#6b7280}.price .sub{color:#4b5563}
+.price li{color:#1f2430}
+.price .four{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.price .four li{display:grid;grid-template-columns:24px 1fr;gap:4px 12px;align-items:start}
+.price .four li:before{grid-row:span 2}
+.price .four b{font-size:17px;color:#0f1420}
+.price .four span{grid-column:2;font-size:14.5px;color:#5b6472;line-height:1.4}
+.price .extra{margin:18px 0 0;padding-top:14px;border-top:1px solid #e8ebf0;font-size:13.5px;color:#6b7280}
+/* faq */
+.faq{margin-top:30px;border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;display:flex;justify-content:space-between;gap:16px;padding:20px 2px;cursor:pointer;font-family:Manrope,sans-serif;font-weight:700;font-size:clamp(17px,1.6vw,19px);letter-spacing:-.01em}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:"+";color:var(--ac2);font-size:24px;line-height:1;font-weight:500}
+.faq details[open] summary:after{content:"−"}
+.faq details p{margin:0 0 20px;padding-right:30px;color:var(--mut);line-height:1.65;font-size:16px}
+
+/* contact */
+.contact{display:grid;gap:28px;padding:clamp(26px,4vw,52px);margin:0 0 clamp(30px,5vw,60px);border-radius:24px;border:1px solid oklch(0.62 0.19 255/.45);background:linear-gradient(160deg,oklch(0.24 0.06 258),oklch(0.18 0.03 264))}
+@media(min-width:860px){.contact{grid-template-columns:1fr 1fr;align-items:start}}
+.contact form{display:grid;gap:13px}
+.contact label{display:grid;gap:7px;font-weight:600;font-size:13px;color:oklch(0.85 0.01 260)}
+.contact input,.contact textarea{min-height:52px;padding:0 16px;border-radius:12px;border:1px solid var(--line2);background:oklch(0.13 0.018 265);color:#fff;font-size:16px;outline:none;transition:border-color .15s}
+.contact textarea{padding:13px 16px;min-height:96px;resize:vertical}
+.contact input:focus,.contact textarea:focus{border-color:var(--ac)}
+.contact .btn{width:100%;margin-top:4px}
+.status{margin:2px 0 0;font-size:13.5px;color:var(--mut2);text-align:center}
+.status.err{color:oklch(0.78 0.12 25)}
+.bar{height:4px;border-radius:999px;background:oklch(1 0 0/.12);overflow:hidden;display:none}
+.bar i{display:block;height:100%;width:100%;background:#fff;transform-origin:left;animation:laad 1.2s ease-out forwards}
+@keyframes laad{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.sending .bar{display:block}
+
+footer.ft{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding:26px 0 calc(40px + env(safe-area-inset-bottom));border-top:1px solid var(--line);font-size:13px;color:var(--mut2)}
+@media(min-width:860px){footer.ft{padding-bottom:44px}}
+
+/* sticky cta mobiel */
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:40;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:oklch(0.15 0.018 265/.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .3s ease}
+.sticky.on{transform:none}
+.sticky .btn{width:100%;min-height:52px;font-size:16px}
+@media(min-width:860px){.sticky{display:none}}
+
+.rv{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
+.rv.in{opacity:1;transform:none}
+@media(max-width:480px){.sheet{padding:14px 10px 12px}.row,.rh{grid-template-columns:1fr 40px 54px 68px;gap:5px;padding:6px 8px;font-size:12px}.row input{padding:6px 4px;font-size:16px;transform:scale(.8);transform-origin:right center;width:125%;margin-left:-25%}.row .oms{white-space:normal;line-height:1.25}.sheet .sh-top span{font-size:9.5px}}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<span class="bgfx"></span>
+<div class="wrap">
+
+<header class="top">
+  <a class="logo" href="#top" aria-label="OfferteOpMaat"><img src="/assets/90fb7dbf.png" alt=""><span>Offerte<b>Op</b>Maat</span></a>
+</header>
+
+<!-- 1. HERO -->
+<div class="hero" id="top">
+  <div>
+    <p class="pill">Nog steeds offertes in Excel of Word?</p>
+    <h1>Je bent vakman. <em>Geen Excel-expert.</em></h1>
+    <p class="lead">Klant invullen, werkzaamheden invullen, klaar. De bedragen rekenen zichzelf uit, en je offerte staat er altijd strak op, in jouw huisstijl.</p>
+    <a class="btn cta" href="#prijs">Maak mijn offerte
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <p class="trust">In 5 minuten ingevuld<i>·</i>geen abonnement<i>·</i>antwoord binnen 1 werkdag</p>
+  </div>
+  <div class="stack" aria-hidden="true">
+    <div class="p p2"><img src="/assets/ba64d655.png" alt=""></div>
+    <div class="p p1"><img src="/assets/9b978437.webp" alt="" fetchpriority="high"></div>
+    <div class="chip c1"><span class="dot"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.4 6.8 19.2l1-5.9L3.5 9.2l5.9-.8z"/></svg></span><div><small>Bedragen</small><b>rekenen zichzelf uit</b><small>geen Excel meer</small></div></div>
+    <div class="chip c2"><span class="dot">✓</span><div><b>Op maat</b><small>voor jouw vak</small></div></div>
+  </div>
+</div>
+
+<div class="logos">
+  <p>Vakbedrijven die al met onze offerte werken:</p>
+  <div>
+    <img src="/assets/2c9928bc.png" alt="BouwBij Services" style="height:34px">
+    <img src="/assets/logo-rovdak.webp" alt="Rovdak Dakwerken">
+    <img src="/assets/logo-veldink-badge.webp" alt="Veldink Dak &amp; Gevel" style="height:52px">
+    <img src="/assets/logo-vandalen.webp" alt="Van Dalen Bouwgroep">
+    <img src="/assets/logo-groenmeesters.webp" alt="Groenmeesters Hoveniers">
+  </div>
+</div>
+
+<!-- 1b. HERKENNING -->
+<section class="story">
+  <p class="eyebrow">Herkenbaar?</p>
+  <div class="story-in rv">
+    <p>Na een lange dag ga je nog even zitten voor die offerte.</p>
+    <p>Oude offerte openen. Opslaan als. Naam van de vorige klant eruit.</p>
+    <p>Een regel erbij, en de opmaak schuift. Bedragen narekenen. Btw vergeten.</p>
+    <p class="beat">Een uur later druk je op verzenden.</p>
+    <p class="punch">En hij ziet er nog steeds uit als een Excel-sheet.</p>
+  </div>
+</section>
+
+<!-- 5. ZO WERKT HET -->
+<section id="demo">
+  <p class="eyebrow">Zo werkt het</p>
+  <h2 class="rv">In 5 minuten ingevuld. Probeer het zelf.</h2>
+  <p class="lead rv">Dit is de specificatie zoals jij hem straks invult. Verander een aantal of een prijs en kijk wat er gebeurt.</p>
+  <div class="demo">
+    <div class="rv">
+      <div class="sheet" id="sheet">
+        <div class="sh-top"><b>Offerte</b><span>Familie Jansen · 2026-014</span></div>
+        <div id="cats"></div>
+        <div class="sum">
+          <div><span>Totaal excl. btw</span><span id="sEx">€ 0,00</span></div>
+          <div><span>Btw 21%</span><span id="sBtw">€ 0,00</span></div>
+          <div class="tot"><span>Totaal incl. btw</span><span id="sTot">€ 0,00</span></div>
+        </div>
+      </div>
+      <p class="sheet-note"><span class="live"></span>Alles rekent live mee, ook op je telefoon.</p>
+    </div>
+    <div>
+      <ul class="checks">
+        <li class="rv"><span>1</span><div>Je eigen online offerte<small>In jouw logo, kleuren en teksten. Je opent hem gewoon via een link.</small></div></li>
+        <li class="rv"><span>2</span><div>Bedragen rekenen zichzelf uit<small>Aantal × prijs, subtotaal per onderdeel, btw en totaal. Nooit meer een rekenfout.</small></div></li>
+        <li class="rv"><span>3</span><div>Alles zelf aanpassen<small>Werkzaamheden, regels en hele onderdelen toevoegen of weghalen.</small></div></li>
+        <li class="rv"><span>4</span><div>Telefoon of computer<small>Ook vanuit de bus, direct na het klantbezoek.</small></div></li>
+        <li class="rv"><span>5</span><div>Geen technische kennis nodig<small>Kun je een appje sturen, dan kun je dit.</small></div></li>
+        <li class="rv"><span>6</span><div>Onbeperkt versturen<small>Eén klik en je hebt een nette PDF. Zo vaak als je wilt, zonder extra kosten.</small></div></li>
+      </ul>
+      <div class="card time rv"><b>5 min</b><p>Gemiddeld ben je zo lang bezig met een offerte. Dezelfde avond nog verstuurd, terwijl het gesprek nog vers is.</p></div>
+    </div>
+  </div>
+<div class="midcta rv">
+  <h3>Hoe zou jouw offerte eruit kunnen zien?</h3>
+  <p>Volledig op maat gemaakt voor jouw bedrijf, jouw vak en jouw klanten.</p>
+  <a class="btn" href="#prijs">Ik wil ook zo'n offerte</a>
+  <small>€300 eenmalig · geen abonnement</small>
+</div>
+</section>
+
+<!-- 2. OVERTUIGT -->
+<section>
+  <p class="eyebrow">Wat je krijgt</p>
+  <h2 class="rv">Een offerte die overtuigt, ook als jij al weg bent.</h2>
+  <p class="lead rv">Je klant beslist als jij al weg bent, met jouw offerte naast die van je concurrent. Dan telt wat er op papier staat. De offerte die het meest vertrouwen geeft, maakt het verschil.</p>
+  <div class="duo">
+    <div class="card rv">
+      <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H8l-4 4z"/><path d="M8 9h8M8 12h5"/></svg></div>
+      <h3>Teksten die overtuigen</h3>
+      <p>Geschreven door een copywriter, voor jouw vak en jouw klanten. Je klant leest niet alleen wat het kost, maar ook waarom jullie het waard zijn.</p>
+      <ul><li>Waarom jullie</li><li>Werkwijze</li><li>Planning, betaling en garantie</li><li>Gerealiseerde projecten</li></ul>
+    </div>
+    <div class="card rv">
+      <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.4 6.8 19.2l1-5.9L3.5 9.2l5.9-.8z"/></svg></div>
+      <h3>De meest betrouwbare keuze in de vergelijking</h3>
+      <p>Onze designers zetten alles in jouw huisstijl. Je klant ziet meteen een vakbedrijf, geen Word-document. Zo kiest hij op vertrouwen, niet op de laagste prijs.</p>
+      <ul><li>Jouw logo, kleuren en uitstraling</li><li>Een eerste indruk die blijft hangen</li><li>Rust en duidelijkheid in plaats van een kale lijst</li><li>Minder vragen om korting, minder bedenktijd</li></ul>
+    </div>
+  </div>
+</section>
+
+<!-- 3. VOOR / NA -->
+<section>
+  <p class="eyebrow">Voor en na</p>
+  <h2 class="rv">Zelfde klus. Zelfde prijs. Andere offerte.</h2>
+  <p class="lead rv">Stel, je laat zelf je huis verbouwen en krijgt deze twee offertes binnen. Welke teken jij?</p>
+  <div class="vn">
+    <div class="card voor rv">
+      <div class="tagrow"><span class="tag voor">Voor</span><span>1 pagina · alleen bedragen</span></div>
+      <div class="view voorimg"><img src="/assets/551b3897.png" alt="Oude offerte: een kale tabel met posten en bedragen" loading="lazy"></div>
+      <ul><li>Je klant ziet alleen wat het kost</li><li>Niets over jou, je werk of je garantie</li><li>Hij vergelijkt op de laagste prijs</li></ul>
+    </div>
+    <div class="card na rv">
+      <div class="tagrow"><span class="tag nax">Na</span><span>voorbeeld · scroll om te bekijken</span></div>
+      <div class="view scroll">
+        <img src="/assets/9b978437.webp" alt="Voorblad van de nieuwe offerte" loading="lazy">
+        <img src="/assets/ba64d655.png" alt="Waarom kiezen voor dit bedrijf en de werkwijze" loading="lazy">
+        <img src="/assets/00c13bb6.png" alt="Planning, betalingsregeling en garantie" loading="lazy">
+        <img src="/assets/cc9e160a.png" alt="Specificatie met werkzaamheden en prijzen" loading="lazy">
+        <img src="/assets/e5269f53.webp" alt="Gerealiseerde projecten" loading="lazy">
+      </div>
+      <ul><li>Je klant ziet waarom jij je prijs waard bent</li><li>Alles wat jij aan tafel vertelt, staat erin</li><li>Hij kiest op vertrouwen, niet op korting</li></ul>
+    </div>
+  </div>
+</section>
+
+<!-- 6. RESULTATEN -->
+<section>
+  <p class="eyebrow">Wat klanten zeggen</p>
+  <div class="quotes">
+    <blockquote class="card rv"><p>Nooit geweten dat een betere offerte het verschil zou maken in mijn bedrijf. Sinds de nieuwe offerte is mijn bedrijf gegroeid, veel meer van onze offertes geaccepteerd waardoor ik flink aan de slag ken. Ik doe niks anders dan eerst.</p><footer>Aannemer · klant sinds 2025</footer></blockquote>
+    <blockquote class="card rv"><p>Van 3 naar 12 klussen per maand. Een ding wat me het meeste opviel is dat klanten niet meer vragen om bedenktijd, ze zeggen gewoon ja.</p><footer>Vakbedrijf · klant sinds 2025</footer></blockquote>
+  </section>
+
+<!-- 7. VOORBEELDEN -->
+<section>
+  <p class="eyebrow">Voorbeelden</p>
+  <h2 class="rv">Elke offerte in de stijl van het bedrijf</h2>
+  <p class="lead rv">Geen template met jouw logo erop geplakt. Elke offerte wordt gemaakt voor het vak en de uitstraling van het bedrijf.</p>
+  <div class="ex">
+    <figure class="rv"><img src="/assets/werk-tuinarchitect.webp" alt="Voorbeeldofferte tuinarchitect" loading="lazy"><figcaption>Tuinarchitect <span>· rustig &amp; natuurlijk</span></figcaption></figure>
+    <figure class="rv"><img src="/assets/werk-schilder.webp" alt="Voorbeeldofferte schildersbedrijf" loading="lazy"><figcaption>Schilder <span>· fris &amp; modern</span></figcaption></figure>
+    <figure class="rv"><img src="/assets/werk-dakdekker.webp" alt="Voorbeeldofferte dakdekker" loading="lazy"><figcaption>Dakdekker <span>· stoer &amp; premium</span></figcaption></figure>
+  </div>
+</section>
+
+<!-- 8. PRIJS -->
+<section id="prijs">
+  <p class="eyebrow">Wat kost het</p>
+  <h2 class="rv">Eén keer betalen. De rest van je carrière gebruiken.</h2>
+  <div class="card price rv">
+    <div>
+      <div class="amt">€300<small>eenmalig</small></div>
+      <p class="sub">Eén extra klus en hij is terugverdiend. Binnen 5 dagen klaar, daarna verstuur je zoveel offertes als je wilt.</p>
+      <a class="btn cta" href="#contact" style="margin-top:24px">Maak mijn offerte</a>
+    </div>
+    <div>
+      <ul class="four">
+        <li><b>Teksten op maat</b><span>door een copywriter, zodat je overtuigender overkomt</span></li>
+        <li><b>Professioneel design</b><span>in jouw huisstijl, zodat je meer vertrouwen uitstraalt</span></li>
+        <li><b>Je eigen online offerte</b><span>geen geklooi meer met Word en Excel</span></li>
+        <li><b>Bedragen rekenen zichzelf uit</b><span>tijd besparen en geen rekenfouten</span></li>
+      </ul>
+      <p class="extra">Inclusief intake van 15 minuten · bijschaven tot jij er achter staat · geen abonnement</p>
+    </div>
+  </div>
+</section>
+
+<!-- 9. FAQ -->
+<section>
+  <p class="eyebrow">Veelgestelde vragen</p>
+  <h2 class="rv">Nog vragen?</h2>
+  <div class="faq">
+    <details open><summary>Wat krijg ik precies?</summary><p>Je eigen online offerte in jouw huisstijl, met overtuigende teksten voor jouw vak. Je opent hem via een link op je computer of telefoon, vult de klant en de posten in, en downloadt hem als nette PDF om te versturen.</p></details>
+    <details><summary>Kan ik zelf bedragen en werkzaamheden aanpassen?</summary><p>Ja, alles. Je voegt regels en hele onderdelen toe of haalt ze weg. Aantallen en prijzen vul je per klant in. Subtotalen, btw en het totaal rekenen zichzelf uit.</p></details>
+    <details><summary>Hoe lang ben ik bezig met een offerte?</summary><p>Gemiddeld een minuut of 5. De teksten staan er al, de opmaak klopt altijd en je hoeft niets uit te rekenen. Je vult alleen in wat per klant verschilt.</p></details>
+    <details><summary>Heb ik technische kennis nodig?</summary><p>Nee. Je hoeft niets te installeren. Kun je een appje sturen, dan kun je dit.</p></details>
+    <details><summary>Zit ik vast aan een abonnement?</summary><p>Nee. Je betaalt één keer €300. Daarna verstuur je onbeperkt offertes, zonder maandkosten of nakosten.</p></details>
+    <details><summary>Werkt dit voor mijn vak?</summary><p>Stuur je offertes van een paar duizend euro of meer? Dan werkt het. We maken offertes voor aannemers, schilders, hoveniers, dakdekkers en installateurs.</p></details>
+    <details><summary>Wat als ik niet tevreden ben?</summary><p>Je krijgt eerst een versie te zien. Wat anders moet, passen we aan tot jij er zelf volledig achter staat. Pas dan leveren we op.</p></details>
+  </div>
+</section>
+
+<!-- 10. FORMULIER -->
+<div class="contact" id="contact">
+  <div>
+    <p class="eyebrow">Maak mijn offerte</p>
+    <h2>Klaar voor een offerte die overtuigt?</h2>
+    <p class="lead">Laat je gegevens achter. Binnen 1 werkdag nemen we contact op en plannen we de intake van 15 minuten. Daarna heb je binnen 5 dagen je offerte.</p>
+    <p class="lead" style="font-size:15px;color:var(--mut2)">Eerst even sparren? Zet in het bericht dat je je huidige offerte wilt laten bekijken, dan kijken we gratis mee.</p>
+  </div>
+  <form id="form" novalidate>
+    <label>Naam<input name="naam" type="text" autocomplete="name" placeholder="Jouw naam" required></label>
+    <label>Bedrijf en vak<input name="bedrijf" type="text" autocomplete="organization" placeholder="Bijv. Jansen Schilderwerken" required></label>
+    <label>E-mail<input name="email" type="email" autocomplete="email" inputmode="email" placeholder="naam@bedrijf.nl" required></label>
+    <label>Telefoon<input name="telefoon" type="tel" autocomplete="tel" inputmode="tel" placeholder="06 12345678" required></label>
+    <label>Bericht <span style="font-weight:400;color:var(--mut2)">(optioneel)</span><textarea name="bericht" rows="3" placeholder="Bijvoorbeeld: wat voor werk je doet, of waar je nu tegenaan loopt."></textarea></label>
+    <button class="btn" type="submit" id="send">Maak mijn offerte</button>
+    <div class="bar"><i></i></div>
+    <p class="status" id="status">Antwoord binnen 1 werkdag · geen verplichtingen</p>
+  </form>
+</div>
+
+<footer class="ft">
+  <span>© 2026 OfferteOpMaat</span>
+  <a href="mailto:info@offertesopmaat.com">info@offertesopmaat.com</a>
+</footer>
+</div>
+
+
+
+<script>
+(function(){
+  var PAGINA = "excel";
+  var eur = function(n){ return "€ " + n.toLocaleString("nl-NL",{minimumFractionDigits:2,maximumFractionDigits:2}); };
+
+  /* ---------- demo specificatie ---------- */
+  var data = [
+    { naam:"Schilderwerk binnen", regels:[ ["Muren en plafonds sauzen (m²)",85,12.5], ["Kozijnen binnen lakken (st)",6,145] ] },
+    { naam:"Schilderwerk buiten", regels:[ ["Kozijnen buiten schilderen (st)",8,210], ["Houtrot herstellen (uur)",4,62.5] ] }
+  ];
+  var extra = [["Voordeur lakken (st)",1,285],["Dakgoot schilderen (m)",12,18.5],["Plinten aflakken (m)",30,6.5]];
+  var catsEl = document.getElementById("cats");
+  function render(){
+    catsEl.innerHTML = "";
+    data.forEach(function(c,ci){
+      var d = document.createElement("div"); d.className = "cat";
+      var h = '<div class="ch">'+c.naam+'</div><div class="rh"><span>Omschrijving</span><span>Aantal</span><span>Prijs</span><span>Bedrag</span></div>';
+      c.regels.forEach(function(r,ri){
+        h += '<div class="row"><span class="oms" title="'+r[0]+'">'+r[0]+'</span>'+
+             '<input inputmode="decimal" aria-label="Aantal" data-c="'+ci+'" data-r="'+ri+'" data-k="1" value="'+fmtIn(r[1])+'">'+
+             '<input inputmode="decimal" aria-label="Prijs" data-c="'+ci+'" data-r="'+ri+'" data-k="2" value="'+fmtIn(r[2])+'">'+
+             '<span class="r" id="b'+ci+'_'+ri+'"></span></div>';
+      });
+      h += '<button class="addrow" type="button" data-add="'+ci+'">+ regel toevoegen</button>';
+      h += '<div class="ct"><span>Subtotaal excl. btw</span><span id="t'+ci+'"></span></div>';
+      d.innerHTML = h; catsEl.appendChild(d);
+    });
+    calc(false);
+  }
+  function fmtIn(n){ return String(n).replace(".",","); }
+  function num(v){ var n = parseFloat(String(v).replace(/\./g,"").replace(",",".")); return isFinite(n) ? n : 0; }
+  function flash(el){ el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash"); setTimeout(function(){ el.classList.remove("flash"); },500); }
+  function calc(fx){
+    var ex = 0;
+    data.forEach(function(c,ci){
+      var t = 0;
+      c.regels.forEach(function(r,ri){ var b = r[1]*r[2]; t += b; var el = document.getElementById("b"+ci+"_"+ri); if(el){ el.textContent = eur(b); } });
+      var te = document.getElementById("t"+ci); te.textContent = eur(t); if(fx) flash(te);
+      ex += t;
+    });
+    var btw = Math.round(ex*0.21*100)/100;
+    document.getElementById("sEx").textContent = eur(ex);
+    document.getElementById("sBtw").textContent = eur(btw);
+    var st = document.getElementById("sTot"); st.textContent = eur(ex+btw); if(fx) flash(st);
+  }
+  catsEl.addEventListener("input", function(e){
+    var t = e.target; if(!t.dataset.k) return;
+    data[t.dataset.c].regels[t.dataset.r][t.dataset.k] = num(t.value);
+    var b = document.getElementById("b"+t.dataset.c+"_"+t.dataset.r); calc(true); if(b) flash(b);
+    stopAuto();
+  });
+  catsEl.addEventListener("click", function(e){
+    var a = e.target.closest("[data-add]"); if(!a) return;
+    var c = data[a.dataset.add]; var nw = extra.length ? extra.shift() : ["Nieuwe regel",1,0];
+    c.regels.push(nw.slice()); render(); stopAuto();
+    var inp = catsEl.querySelectorAll('[data-c="'+a.dataset.add+'"][data-k="1"]'); if(inp.length) flash(inp[inp.length-1].parentNode.querySelector(".r"));
+  });
+  render();
+
+  /* auto-demo: typt een paar waarden zodra de specificatie in beeld komt */
+  var autoT = [], autoGestopt = false;
+  function stopAuto(){ autoGestopt = true; autoT.forEach(clearTimeout); autoT = []; }
+  function typ(sel, waarde, start){
+    var inp = catsEl.querySelector(sel); if(!inp) return start;
+    autoT.push(setTimeout(function(){ if(autoGestopt) return; inp.focus({preventScroll:true}); inp.value = ""; }, start));
+    for(var i=0;i<waarde.length;i++){ (function(i){ autoT.push(setTimeout(function(){ if(autoGestopt) return; inp.value = waarde.slice(0,i+1); inp.dispatchEvent(new Event("input",{bubbles:true})); autoGestopt = false; }, start+180+i*170)); })(i); }
+    autoT.push(setTimeout(function(){ if(!autoGestopt) inp.blur(); }, start+260+waarde.length*170));
+    return start+700+waarde.length*170;
+  }
+  function runAuto(){
+    var t = 600;
+    // input-handler roept stopAuto aan; tijdens de demo zetten we dat steeds terug
+    t = typ('[data-c="0"][data-r="0"][data-k="1"]',"120",t);
+    t = typ('[data-c="1"][data-r="0"][data-k="1"]',"10",t);
+  }
+  var demoGezien = false;
+
+
+  /* ---------- reveal + sticky ---------- */
+  var io = "IntersectionObserver" in window ? new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } });
+  },{rootMargin:"0px 0px -8% 0px"}) : null;
+  document.querySelectorAll(".rv").forEach(function(el){ io ? io.observe(el) : el.classList.add("in"); });
+
+  var sheet = document.getElementById("sheet");
+  if("IntersectionObserver" in window){
+    new IntersectionObserver(function(es,o){ es.forEach(function(e){ if(e.isIntersecting && !demoGezien){ demoGezien = true; o.disconnect(); runAuto(); } }); },{threshold:.6}).observe(sheet);
+  }
+
+  /* ---------- formulier ---------- */
+  var form = document.getElementById("form"), status = document.getElementById("status"), knop = document.getElementById("send");
+  var utm = (function(){ try{ var q = new URLSearchParams(location.search), o = []; ["utm_source","utm_campaign","utm_content","fbclid"].forEach(function(k){ if(q.get(k)) o.push(k+"="+q.get(k).slice(0,60)); }); return o.join(" "); }catch(e){ return ""; } })();
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    if(form.dataset.bezig) return;
+    var d = {}; new FormData(form).forEach(function(v,k){ d[k] = String(v).trim(); });
+    var mist = ["naam","bedrijf","email","telefoon"].filter(function(k){ return !d[k]; });
+    status.classList.remove("err");
+    if(mist.length){ status.textContent = "Vul je naam, bedrijf, e-mail en telefoon in."; status.classList.add("err"); form.querySelector('[name="'+mist[0]+'"]').focus(); return; }
+    if(!/^\S+@\S+\.\S+$/.test(d.email)){ status.textContent = "Vul een geldig e-mailadres in."; status.classList.add("err"); form.querySelector('[name="email"]').focus(); return; }
+    form.dataset.bezig = "1"; form.classList.add("sending"); knop.textContent = "Bezig met versturen..."; status.textContent = "Even geduld, je aanvraag wordt verstuurd.";
+    var bericht = "[Pagina: /" + PAGINA + "]" + (utm ? " [" + utm + "]" : "") + (d.bericht ? " " + d.bericht : "");
+    var data = { naam:d.naam, bedrijf:d.bedrijf, email:d.email, telefoon:d.telefoon, bericht:bericht };
+    try { fetch("https://sanqgqjfolygzzejbvhq.supabase.co/rest/v1/rpc/oom_nieuwe_aanvraag", { method:"POST", keepalive:true, headers:{ "Content-Type":"application/json", "apikey":"sb_publishable_Sasv3oQdP_mEByJ-lf_ekg_Z4nSJrfT" }, body: JSON.stringify({ p: data }) }).catch(function(){}); } catch(err){}
+    var mail = fetch("https://formsubmit.co/ajax/75adb5944910fdf7381301018212e458", { method:"POST", keepalive:true, headers:{ "Accept":"application/json" },
+      body: new URLSearchParams(Object.assign({}, data, { _subject: "Nieuwe aanvraag via /" + PAGINA + ": " + d.naam, _template:"table", _replyto:d.email })) }).catch(function(){});
+    Promise.all([ new Promise(function(r){ setTimeout(r,1150); }), Promise.race([ mail, new Promise(function(r){ setTimeout(r,1250); }) ]) ])
+      .then(function(){ location.href = "/bedankt/"; });
+  });
+})();
+</script>
+</body>
+</html>
