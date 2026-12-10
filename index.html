@@ -344,34 +344,41 @@
     <a href="#" style="display: inline-flex; align-items: center; gap: 10px; color: #fff; text-decoration: none" style-hover="color: #fff"><img src="assets/90fb7dbf.png" alt="" style="display: block; width: 30px; height: auto"><span style="font-family: Manrope, sans-serif; font-weight: 800; font-size: 20px; letter-spacing: -0.02em">Offerte<span style="color: oklch(0.66 0.19 252)">Op</span>Maat</span></a>
   </header>
 
-  <section data-meet="Hero" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: clamp(32px, 5vw, 64px); align-items: center; padding: clamp(36px, 6vw, 80px) 0 clamp(32px, 5vw, 56px)">
+  <section data-meet="Hero" class="hx">
+    <style>
+      .hx{display:grid;gap:40px;align-items:center;padding:clamp(30px,6vw,76px) 0 clamp(40px,6vw,72px)}
+      @media(min-width:900px){.hx{grid-template-columns:1.05fr .95fr;gap:64px}}
+      .hx .pill{display:inline-flex;align-items:center;gap:9px;margin:0 0 24px;padding:9px 16px;border-radius:999px;background:oklch(0.62 0.19 255/.14);border:1px solid oklch(0.62 0.19 255/.35);color:var(--ac2);font-family:Archivo,sans-serif;font-weight:600;font-size:12px;letter-spacing:.04em}
+      .hx .pill:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--ac2)}
+      .hx h1{margin:0;font-family:Manrope,sans-serif;font-weight:800;font-size:clamp(38px,5.2vw,66px);line-height:.98;letter-spacing:-.04em;max-width:17ch;text-wrap:pretty}
+      .hx h1 em{font-style:normal;color:var(--ac)}
+      .hx .lead{font-size:clamp(17px,1.5vw,19px);line-height:1.6;color:oklch(0.78 0.015 260);text-wrap:pretty;margin:18px 0 0;max-width:52ch}
+      .hx .trust{margin:22px 0 0;font-family:Archivo,sans-serif;font-weight:600;font-size:12.5px;letter-spacing:.02em;color:oklch(0.66 0.015 260)}
+      .hx .trust i{font-style:normal;color:oklch(0.45 0.02 262);margin:0 6px}
+      .hx .stack{position:relative;max-width:440px;margin:0 auto;width:100%;padding:0 28px 30px 0}
+      .hx .p{border-radius:10px;overflow:hidden;background:#fff;box-shadow:0 30px 60px -20px oklch(0 0 0/.75)}
+      .hx .p img{display:block;width:100%;height:auto}
+      .hx .p2{position:absolute;top:22px;right:0;width:78%;transform:rotate(4deg);opacity:.9}
+      .hx .p1{position:relative;width:84%;transform:rotate(-2deg);z-index:2}
+      .hx .chip{position:absolute;z-index:3;display:flex;align-items:center;gap:10px;padding:11px 15px;border-radius:14px;background:oklch(0.21 0.03 262/.92);border:1px solid var(--line2);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 18px 40px -14px oklch(0 0 0/.8);font-size:13px;line-height:1.25;white-space:nowrap}
+      .hx .chip b{display:block;font-family:Manrope,sans-serif;font-size:16px;color:#fff}
+      .hx .chip small{color:oklch(0.66 0.015 260);font-size:11.5px}
+      .hx .chip .dot{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:oklch(0.62 0.19 255/.2);color:var(--ac2);flex:none}
+      .hx .chip.c1{left:-6px;bottom:6px}
+      .hx .chip.c2{right:-4px;top:38%}
+      @media(max-width:420px){.hx .chip.c2{display:none}}
+    </style>
     <div>
-      <p style="display: inline-flex; align-items: center; gap: 9px; margin: 0 0 30px; padding: 9px 16px; border-radius: 999px; background: oklch(0.62 0.19 255 / 0.14); border: 1px solid oklch(0.62 0.19 255 / 0.35); color: var(--ac2); font-family: Archivo, sans-serif; font-weight: 600; font-size: 11px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase">
-        <span style="width: 7px; height: 7px; border-radius: 50%; background: var(--ac2)"></span>Een offerte die verkoopt
-      </p>
-      <h1 style="margin: 0; max-width: 20ch; font-family: Manrope, sans-serif; font-weight: 800; font-size: clamp(40px, 5.6vw, 76px); line-height: 0.94; letter-spacing: -0.04em; text-wrap: pretty">Zelfde aanvragen.<br><span style="color: var(--ac)">Meer geaccepteerde klussen.</span></h1>
-      <p style="margin: 26px 0 0; max-width: 46ch; font-size: clamp(17px, 1.5vw, 20px); line-height: 1.55; color: oklch(0.78 0.015 260); text-wrap: pretty">Niet harder werken. Niet meer adverteren. Een offerte die verkoopt op het moment dat je klant beslist.</p>
-      
-      <p style="margin: 22px 0 0; font-family: Archivo, sans-serif; font-weight: 600; font-size: 12px; letter-spacing: 0.03em; color: oklch(0.66 0.015 260)">Binnen één klus terugverdiend · geen abonnement · antwoord binnen 1 werkdag</p>
+      <p class="pill">Een offerte die verkoopt</p>
+      <h1>Zelfde aanvragen.<br><em>Meer geaccepteerde klussen.</em></h1>
+      <p class="lead">Niet harder werken. Niet meer adverteren. Een offerte die verkoopt op het moment dat je klant beslist.</p>
+      <p class="trust">Binnen één klus terugverdiend<i>·</i>geen abonnement<i>·</i>antwoord binnen 1 werkdag</p>
     </div>
-
-    <div style="position: relative; padding: 14px; background: var(--bg2); border-radius: 22px; border: 1px solid var(--line2)">
-      <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 2px 12px; font-family: Archivo, sans-serif; font-weight: 600; font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: oklch(0.66 0.015 260)">
-        <span>jouw offerte · voorbeeld</span><span>pdf</span>
-      </div>
-      <div style="max-height: 620px; overflow-y: auto; background: oklch(0.12 0.02 265); border-radius: 14px; padding: 12px; display: grid; gap: 12px">
-        <img src="assets/9b978437.webp" alt="Voorblad offerte BouwBij Services" style="display: block; width: 100%; height: auto; background: #fff">
-        <img src="assets/ba64d655.png" alt="Waarom kiezen voor BouwBij Services en de werkwijze" style="display: block; width: 100%; height: auto; background: #fff">
-        <img src="assets/00c13bb6.png" alt="Planning, betalingsregeling en garantie" style="display: block; width: 100%; height: auto; background: #fff">
-        <img src="assets/cc9e160a.png" alt="Specificatie met werkzaamheden en prijzen" style="display: block; width: 100%; height: auto; background: #fff">
-        <img src="assets/e5269f53.webp" alt="Selectie van gerealiseerde projecten" style="display: block; width: 100%; height: auto; background: #fff">
-      </div>
-      <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding-top: 12px; font-family: Archivo, sans-serif; font-weight: 600; font-size: 10px; letter-spacing: 0.06em; text-transform: uppercase; color: oklch(0.66 0.015 260)">
-        <span>5 pagina's · scroll om te bekijken</span>
-        <span style="display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px; background: var(--ac); color: #fff; font-weight: 600; letter-spacing: 0.04em">
-          <span style="width: 6px; height: 6px; border-radius: 50%; background: #fff"></span>Download als PDF
-        </span>
-      </div>
+    <div class="stack" aria-hidden="true">
+      <div class="p p2"><img src="assets/ba64d655.png" alt=""></div>
+      <div class="p p1"><img src="assets/9b978437.webp" alt="" fetchpriority="high"></div>
+      <div class="chip c1"><span class="dot"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.4 6.8 19.2l1-5.9L3.5 9.2l5.9-.8z"/></svg></span><div><small>Je klant leest</small><b>waarom jij</b><small>niet alleen wat het kost</small></div></div>
+      <div class="chip c2"><span class="dot">✓</span><div><b>Op maat</b><small>voor jouw vak</small></div></div>
     </div>
   </section>
 
