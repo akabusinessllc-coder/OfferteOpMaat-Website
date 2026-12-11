@@ -962,7 +962,7 @@ footer.ft{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;pad
 
   /* ---------- pop-up ---------- */
   var modal=document.getElementById("modal");
-  function openM(e){ if(e) e.preventDefault(); modal.classList.add("on"); modal.setAttribute("aria-hidden","false"); document.body.classList.add("mopen"); setTimeout(function(){ var f=modal.querySelector("input"); if(f) f.focus({preventScroll:true}); },60); }
+  function openM(e){ if(e) e.preventDefault(); try { window.oomStart && window.oomStart(); } catch (x) {} modal.classList.add("on"); modal.setAttribute("aria-hidden","false"); document.body.classList.add("mopen"); setTimeout(function(){ var f=modal.querySelector("input"); if(f) f.focus({preventScroll:true}); },60); }
   function sluitM(){ if(document.getElementById("form").dataset.bezig) return; modal.classList.remove("on"); modal.setAttribute("aria-hidden","true"); document.body.classList.remove("mopen"); }
   document.querySelectorAll("[data-open]").forEach(function(b){ b.addEventListener("click",openM); });
   modal.addEventListener("click",function(e){ if(e.target===modal || e.target.closest("[data-close]")) sluitM(); });
@@ -978,7 +978,7 @@ footer.ft{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;pad
     status.classList.remove("err");
     if(mist.length){ status.textContent = "Vul je naam, bedrijf, e-mail en telefoon in."; status.classList.add("err"); form.querySelector('[name="'+mist[0]+'"]').focus(); return; }
     if(!/^\S+@\S+\.\S+$/.test(d.email)){ status.textContent = "Vul een geldig e-mailadres in."; status.classList.add("err"); form.querySelector('[name="email"]').focus(); return; }
-    form.dataset.bezig = "1"; form.classList.add("sending"); knop.textContent = "Bezig met versturen..."; status.textContent = "Even geduld, je aanvraag wordt verstuurd.";
+    form.dataset.bezig = "1"; try { window.oomLead && window.oomLead(d); } catch (x) {} form.classList.add("sending"); knop.textContent = "Bezig met versturen..."; status.textContent = "Even geduld, je aanvraag wordt verstuurd.";
     var bericht = "[Pagina: /" + PAGINA + "]" + (utm ? " [" + utm + "]" : "") + (d.bericht ? " " + d.bericht : "");
     var data = { naam:d.naam, bedrijf:d.bedrijf, email:d.email, telefoon:d.telefoon, bericht:bericht };
     try { fetch("https://sanqgqjfolygzzejbvhq.supabase.co/rest/v1/rpc/oom_nieuwe_aanvraag", { method:"POST", keepalive:true, headers:{ "Content-Type":"application/json", "apikey":"sb_publishable_Sasv3oQdP_mEByJ-lf_ekg_Z4nSJrfT" }, body: JSON.stringify({ p: data }) }).catch(function(){}); } catch(err){}
@@ -1087,5 +1087,6 @@ footer.ft{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;pad
   var n=0,t=setInterval(function(){if(zoek()||++n>100)clearInterval(t)},100);
 })();
 </script>
+<script src="/assets/meta.js" defer></script>
 </body>
 </html>
