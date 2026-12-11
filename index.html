@@ -444,8 +444,15 @@
 
   <section data-meet="Zo gaat het" style="padding: clamp(40px, 6vw, 76px) 0; border-top: 1px solid var(--line)">
     <p style="margin: 0 0 16px; font-family: Archivo, sans-serif; font-weight: 600; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ac)"><span style="display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 9px; background: var(--ac); vertical-align: middle"></span>Zo gaat het</p>
-    <h2 style="margin: 0 0 40px; font-family: Manrope, sans-serif; font-weight: 700; font-size: clamp(28px, 3.6vw, 44px); line-height: 1.05; letter-spacing: -0.03em; text-wrap: pretty">Verstuur binnen 5 dagen je custom offertes</h2>
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 145px), 1fr)); gap: 12px 26px">
+    <h2 style="margin: 0 0 14px; font-family: Manrope, sans-serif; font-weight: 700; font-size: clamp(28px, 3.6vw, 44px); line-height: 1.05; letter-spacing: -0.03em; text-wrap: pretty">Vijf dagen van nu ligt hij klaar.</h2>
+    <p style="margin: 0 0 40px; font-size: 17px; line-height: 1.6; color: oklch(0.78 0.015 260); text-wrap: pretty">Het enige wat jij doet: 15 minuten vertellen hoe je werkt.</p>
+    <ol class="stp-tl">
+      <li><span class="n">1</span><div><em>Dag 1</em><b>Een kwartier bellen</b><small>Jij vertelt over je werk, je klanten en waar je goed in bent. Wij regelen de rest.</small></div></li>
+      <li><span class="n">2</span><div><em>Dag 2 tot 4</em><b>Wij gaan aan de slag</b><small>Onze copywriter en onze designers maken van jouw verhaal een offerte. In jouw kleuren, met foto's van jouw werk. Leg hem straks maar eens naast die van een ander.</small></div></li>
+      <li><span class="n">3</span><div><em>Dag 5</em><b>Hij ligt klaar</b><small>Jij kijkt mee en zegt wat anders moet. We passen aan tot je hem met trots verstuurt.</small></div></li>
+      <li><span class="n">4</span><div><em>Daarna</em><b>De volgende aanvraag</b><small>Klant erin, prijzen erin, versturen. Vijf minuten, terwijl het gesprek nog vers is.</small></div></li>
+    </ol>
+    <div class="stp-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 145px), 1fr)); gap: 12px 26px">
       <sc-for list="{{ stappen }}" as="s" hint-placeholder-count="5">
         <div style="position: relative; display: grid">
         <button type="button" sc-camel-on-click="{{ s.kies }}" style="position: relative; display: grid; gap: 12px; align-content: start; padding: 20px 20px 24px; text-align: left; cursor: pointer; border-radius: 18px; border: 1px solid {{ s.rand }}; background: {{ s.bg }}; box-shadow: {{ s.glow }}; opacity: {{ s.opacity }}; transition: all 0.5s ease; overflow: hidden">
@@ -461,8 +468,39 @@
       </sc-for>
     </div>
     <div style="display: flex; justify-content: center; margin-top: 8px">
-      <a href="#prijs" style="display: inline-flex; align-items: center; gap: 10px; min-height: 54px; padding: 0 30px; border-radius: 999px; background: var(--ac); color: #fff; font-weight: 600; font-size: 17px" style-hover="background: var(--ac2); color: #fff">Ja, ik wil meer klussen <span style="font-family: Archivo, sans-serif; font-weight: 600">→</span></a>
+      <a href="#prijs" style="display: inline-flex; align-items: center; gap: 10px; min-height: 54px; padding: 0 30px; border-radius: 999px; background: var(--ac); color: #fff; font-weight: 600; font-size: 17px" style-hover="background: var(--ac2); color: #fff">Maak mijn offerte <span style="font-family: Archivo, sans-serif; font-weight: 600">→</span></a>
     </div>
+  </section>
+
+  <section data-meet="Rekendemo" id="demo" style="padding: clamp(40px, 6vw, 76px) 0; border-top: 1px solid var(--line)">
+    <p style="margin: 0 0 16px; font-family: Archivo, sans-serif; font-weight: 600; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ac)"><span style="display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 9px; background: var(--ac); vertical-align: middle"></span>En dan het mooiste</p>
+    <h2 style="margin: 0 0 16px; font-family: Manrope, sans-serif; font-weight: 700; font-size: clamp(28px, 3.6vw, 44px); line-height: 1.05; letter-spacing: -0.03em; text-wrap: pretty">Hij is nog makkelijker te maken dan je huidige offerte.</h2>
+    <p style="margin: 0; max-width: 720px; font-size: 17px; line-height: 1.6; color: oklch(0.78 0.015 260); text-wrap: pretty">Nooit meer zelf ontwerpen, teksten schrijven of formules aanpassen. Je opent je eigen offerte, vult klant, werkzaamheden en prijzen in. De bedragen rekenen zichzelf uit en de opmaak staat direct goed. Probeer het hieronder zelf.</p>
+    <div class="demo">
+    <div>
+      <div class="sheet" id="sheet">
+        <div class="sh-top"><b>Voorbeeld</b><span>Familie Jansen · 2026-014</span></div>
+        <div id="cats"></div>
+        <div class="sum">
+          <div><span>Totaal excl. btw</span><span id="sEx">€ 0,00</span></div>
+          <div><span>Btw 21%</span><span id="sBtw">€ 0,00</span></div>
+          <div class="tot"><span>Totaal incl. btw</span><span id="sTot">€ 0,00</span></div>
+        </div>
+      </div>
+      <p class="sheet-note"><span class="live"></span>Alles rekent live mee, ook op je telefoon.</p>
+    </div>
+    <div>
+      <ul class="checks">
+        <li><span>1</span><div>Bij elke klant opnieuw te gebruiken<small>In jouw logo, kleuren en teksten. Je opent hem gewoon via een link.</small></div></li>
+        <li><span>2</span><div>Bedragen rekenen zichzelf uit<small>Aantal × prijs, subtotaal per onderdeel, btw en totaal. Nooit meer een rekenfout.</small></div></li>
+        <li><span>3</span><div>Alles zelf aanpassen<small>Werkzaamheden, regels en hele onderdelen toevoegen of weghalen.</small></div></li>
+        <li><span>4</span><div>Telefoon of computer<small>Ook vanuit de bus, direct na het klantbezoek.</small></div></li>
+        <li><span>5</span><div>Geen technische kennis nodig<small>Kun je een appje sturen, dan kun je dit ook.</small></div></li>
+        <li><span>6</span><div>Onbeperkt versturen<small>Eén klik en je hebt een nette PDF. Zo vaak als je wilt, zonder extra kosten.</small></div></li>
+      </ul>
+      <div class="card time"><b>5 min</b><p>Gemiddeld ben je zo lang bezig met een offerte. Dezelfde avond nog verstuurd, terwijl het gesprek nog vers is.</p></div>
+    </div>
+  </div>
   </section>
 
   <section data-meet="Voorbeelden" id="werk" style="padding: clamp(40px, 6vw, 76px) 0; border-top: 1px solid var(--line)">
@@ -504,29 +542,24 @@
   </section>
 
   <section data-meet="Prijs" id="prijs" style="padding: clamp(40px, 6vw, 80px) 0; border-top: 1px solid var(--line)">
-    <div style="margin-bottom: 32px">
-      <p style="margin: 0 0 14px; font-family: Archivo, sans-serif; font-weight: 600; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ac)"><span style="display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 9px; background: var(--ac); vertical-align: middle"></span>Prijs</p>
-      <h2 style="margin: 0; font-family: Manrope, sans-serif; font-weight: 700; font-size: clamp(28px, 3.6vw, 44px); line-height: 1.05; letter-spacing: -0.03em">Wat kost het?</h2>
-    </div>
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); gap: clamp(28px, 4vw, 56px); align-items: center; padding: clamp(30px, 4vw, 52px); background: #fff; color: oklch(0.18 0.02 265); border-radius: 24px; border: 1px solid oklch(0.62 0.19 255 / 0.5); box-shadow: 0 0 0 6px oklch(0.62 0.19 255 / 0.14), 0 30px 80px -30px oklch(0.55 0.2 258 / 0.55)">
+    <p style="margin: 0 0 16px; font-family: Archivo, sans-serif; font-weight: 600; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ac)"><span style="display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 9px; background: var(--ac); vertical-align: middle"></span>Wat kost het</p>
+    <h2 style="margin: 0; max-width: 820px; font-family: Manrope, sans-serif; font-weight: 700; font-size: clamp(28px, 3.6vw, 44px); line-height: 1.05; letter-spacing: -0.03em; text-wrap: pretty">Eén keer op maat gemaakt. Bij elke klus opnieuw te gebruiken.</h2>
+    <div class="oprijs">
       <div>
-        
-        <h2 style="margin: 0; font-family: Manrope, sans-serif; font-weight: 700; font-size: clamp(30px, 3.8vw, 46px); line-height: 1.04; letter-spacing: -0.03em">Reken het zelf even uit</h2>
-        <p style="margin: 18px 0 0; max-width: 42ch; font-size: 17px; line-height: 1.6; color: oklch(0.42 0.02 265); text-wrap: pretty">Eén extra klus levert je al vele malen meer op dan {{ prijs }}. En je betaalt maar één keer: geen abonnement, geen maandkosten. Je gebruikt je offerte de rest van je carrière.</p>
-        <p style="margin: 14px 0 0; max-width: 42ch; font-size: 17px; line-height: 1.6; font-weight: 600; color: oklch(0.18 0.02 265); text-wrap: pretty">De echte vraag is dus niet wat deze offerte kost. Maar hoeveel geld je huidige offerte je kost.</p>
+        <div class="amt">€300<small>eenmalig</small></div>
+        <p class="sub">Binnen 5 dagen klaar. Eén extra klus en hij is terugverdiend.</p>
+        <a href="#contact" sc-camel-on-click="{{ openForm }}" class="obtn">Maak mijn offerte</a>
       </div>
-      <div style="display: grid; gap: 22px">
-        <p style="margin: 0; display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap">
-          <span style="font-weight: 700; font-size: clamp(54px, 6.5vw, 82px); line-height: 1; letter-spacing: -0.045em; color: var(--ac)">{{ prijs }}</span>
-          <span style="font-family: Archivo, sans-serif; font-weight: 600; font-size: 12px; color: oklch(0.42 0.02 265)">eenmalig</span>
-        </p>
-        <ul style="margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; font-size: 16px; color: oklch(0.18 0.02 265)">
-          <sc-for list="{{ inbegrepen }}" as="i" hint-placeholder-count="5">
-            <li style="display: flex; gap: 12px; align-items: center"><svg width="18" height="18" sc-camel-view-box="0 0 16 16" fill="none" style="flex: none; color: var(--ac)"><path d="M3 8.5l3.2 3L13 4.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>{{ i }}</li>
-          </sc-for>
-        </ul>
-        <a href="#contact" sc-camel-on-click="{{ openForm }}" style="text-align: center; line-height: 1.25; display: inline-flex; align-items: center; justify-content: center; min-height: 54px; padding: 10px 30px; border-radius: 999px; background: var(--ac); color: #fff; font-weight: 600; font-size: 17px" style-hover="background: var(--ac2); color: #fff">Plan een 15 min gesprek</a>
-      </div>
+      <ul>
+        <li>Intake van 15 minuten over je werk en je klanten</li>
+        <li>Overtuigende teksten voor jouw vak</li>
+        <li>Volledig in jouw huisstijl</li>
+        <li>Bij elke klant opnieuw te gebruiken, geen Word of Excel meer</li>
+        <li>Alleen invullen wat per klant verschilt</li>
+        <li>Bedragen rekenen zichzelf uit</li>
+        <li>Onbeperkt offertes versturen</li>
+        <li>Geen abonnement of maandelijkse kosten</li>
+      </ul>
     </div>
   </section>
 
@@ -618,11 +651,10 @@ class Component extends DCLogic {
   state = { open: 0, verzonden: false, formOpen: false, modalVerzonden: false, velden: {}, stap: 0, vol: false, breed: (document.documentElement.clientWidth || window.innerWidth || 1200) };
   duur = 3200;
   stappenData = [
-    { nr: "01", titel: "15 minuten bellen", tekst: "Jij vertelt over je werk en je klanten. Zo weten wij precies hoe jouw offerte moet klinken en eruit moet zien." },
-    { nr: "02", titel: "Onze copywriter", tekst: "Een doorgewinterde copywriter deelt jouw offerte op psychologisch niveau in en zet jouw vakmanschap om in teksten die je klant overtuigen." },
-    { nr: "03", titel: "Onze designers", tekst: "Onze designers gaan aan de slag met jouw herbruikbare custom offerte. Zo kom je over als het meest betrouwbare bedrijf in de vergelijking." },
-    { nr: "04", titel: "Jij hebt het laatste woord", tekst: "Je krijgt je offerte opgestuurd. Wat anders moet, passen we aan tot jij er zelf achter staat." },
-    { nr: "05", titel: "Versturen en ja krijgen", tekst: "Klant invullen, bedragen rekenen zichzelf uit, PDF downloaden en versturen." }
+    { nr: "Dag 1", titel: "Een kwartier bellen", tekst: "Jij vertelt over je werk, je klanten en waar je goed in bent. Wij regelen de rest." },
+    { nr: "Dag 2 tot 4", titel: "Wij gaan aan de slag", tekst: "Onze copywriter en onze designers maken van jouw verhaal een offerte. In jouw kleuren, met foto's van jouw werk. Leg hem straks maar eens naast die van een ander." },
+    { nr: "Dag 5", titel: "Hij ligt klaar", tekst: "Jij kijkt mee en zegt wat anders moet. We passen aan tot je hem met trots verstuurt." },
+    { nr: "Daarna", titel: "De volgende aanvraag", tekst: "Klant erin, prijzen erin, versturen. Vijf minuten, terwijl het gesprek nog vers is." }
   ];
   componentDidMount() { this.gaNaar(0); this.onResize = () => { const w = document.documentElement.clientWidth || window.innerWidth; if (w > 0) this.setState({ breed: w }); }; this.onResize(); setTimeout(this.onResize, 0); setTimeout(this.onResize, 150); window.addEventListener("resize", this.onResize); this.ro = new ResizeObserver(this.onResize); this.ro.observe(document.documentElement); requestAnimationFrame(this.onResize); }
   componentWillUnmount() { window.removeEventListener("resize", this.onResize); this.ro && this.ro.disconnect(); clearTimeout(this.t); cancelAnimationFrame(this.raf); }
@@ -708,7 +740,7 @@ class Component extends DCLogic {
       stappen: this.stappenData.map((s, i) => {
         const act = this.state.stap, done = i < act, on = i === act;
         return { ...s,
-          teken: (done ? "✓ " : "") + "Stap " + (i + 1),
+          teken: (done ? "✓ " : "") + s.nr,
           cirkel: on || done ? "var(--ac)" : "transparent",
           rand: on ? "oklch(0.62 0.19 255 / 0.7)" : "oklch(0.30 0.03 262)",
           bg: on ? "linear-gradient(180deg, oklch(0.26 0.05 258), oklch(0.20 0.03 262))" : "oklch(0.19 0.024 265 / 0.5)",
@@ -866,5 +898,149 @@ class Component extends DCLogic {
     setTimeout(scan, 1500); setTimeout(scan, 4000);
     setTimeout(stuur, 15000);
   } catch (e) {}
+})();</script>
+<style>
+#prijs .oprijs{display:grid;gap:28px;margin-top:34px;padding:clamp(26px,4vw,48px);background:#fff;color:#14171c;border-radius:22px;box-shadow:0 40px 90px -40px oklch(0 0 0/.9)}
+@media(min-width:860px){#prijs .oprijs{grid-template-columns:.9fr 1.1fr;align-items:center}}
+#prijs .amt{font-family:Manrope,sans-serif;font-weight:800;font-size:clamp(64px,8vw,96px);letter-spacing:-.05em;line-height:.9;color:#0f1420}
+#prijs .amt small{font-size:18px;letter-spacing:0;font-weight:600;color:#6b7280;margin-left:8px}
+#prijs .sub{margin:14px 0 0;color:#4b5563;font-size:16px;line-height:1.55}
+#prijs .obtn{display:flex;align-items:center;justify-content:center;width:100%;min-height:56px;margin-top:24px;padding:0 28px;border-radius:999px;background:var(--ac);color:#fff;font-weight:600;font-size:17px;text-decoration:none;box-shadow:0 16px 40px -16px oklch(0.62 0.19 255/.8);transition:background .15s,transform .15s}
+#prijs .obtn:hover{background:var(--ac2);transform:translateY(-1px)}
+@media(min-width:860px){#prijs .obtn{display:inline-flex;width:auto}}
+#prijs ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+#prijs li{display:flex;gap:12px;font-size:16px;line-height:1.4;color:#1f2430}
+#prijs li:before{content:"✓";flex:none;width:24px;height:24px;border-radius:7px;display:grid;place-items:center;background:var(--ac);color:#fff;font-size:13px;font-weight:700}
+.stp-tl{display:none}
+@media(max-width:700px){
+ .stp-grid{display:none!important}
+ .stp-tl{display:grid;list-style:none;margin:-14px 0 28px;padding:0;position:relative}
+ .stp-tl:before{content:"";position:absolute;left:17px;top:18px;bottom:18px;width:2px;background:linear-gradient(var(--ac),oklch(0.62 0.19 255/.25))}
+ .stp-tl li{position:relative;display:grid;grid-template-columns:36px 1fr;gap:14px;align-items:start;padding:10px 0}
+ .stp-tl .n{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--bg);border:2px solid var(--ac);color:#fff;font-weight:700;font-size:15px;position:relative;z-index:1}
+ .stp-tl b{display:block;font-size:17px;font-weight:600;line-height:1.3;margin-top:6px}
+ .stp-tl small{display:block;margin-top:3px;font-size:14.5px;line-height:1.45;color:oklch(0.78 0.015 260)}
+ .stp-tl em{display:block;margin-top:2px;font-style:normal;font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ac2)}
+ .stp-tl b{margin-top:2px!important}
+}
+</style>
+<style>
+#demo{--mut:oklch(0.78 0.015 260);--mut2:oklch(0.66 0.015 260);--card:linear-gradient(180deg,oklch(0.235 0.03 262),oklch(0.19 0.024 265));--cardline:oklch(0.33 0.035 260);--geel:#f5b400}
+#demo .card{background:var(--card);border:1px solid var(--cardline);border-radius:20px;box-shadow:inset 0 1px 0 oklch(1 0 0/.07),0 24px 48px -28px oklch(0 0 0/.8)}
+#demo .demo{display:grid;gap:28px;margin-top:34px;align-items:start}
+@media(min-width:900px){#demo .demo{grid-template-columns:1.15fr .85fr;gap:48px}}
+#demo .sheet{background:#fff;color:#1d1d1f;border-radius:16px;padding:18px 16px 16px;box-shadow:0 30px 70px -30px oklch(0 0 0/.9);font-family:Archivo,sans-serif}
+#demo .sheet .sh-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+#demo .sheet .sh-top b{font-family:Manrope,sans-serif;font-size:18px;letter-spacing:-.02em}
+#demo .sheet .sh-top span{font-size:11px;color:#888;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+#demo .cat{border-radius:8px;overflow:hidden;border:1px solid #eee;margin-bottom:12px}
+#demo .cat .ch{background:#151515;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:9px 12px}
+#demo .row,#demo .rh{display:grid;grid-template-columns:1fr 58px 84px 78px;gap:6px;align-items:center;padding:6px 10px;font-size:13px}
+#demo .rh{font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#999;padding-top:8px;padding-bottom:2px}
+#demo .rh span:nth-child(n+2),#demo .row .r{text-align:right}
+#demo .row{border-top:1px solid #f2f2f2}
+#demo .row .oms{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#333}
+#demo .row input{width:100%;min-width:0;border:1px solid #e3e3e3;border-radius:6px;padding:6px 6px;font-size:13px;text-align:right;background:#fafafa;color:#111;outline:none;transition:border-color .15s,background .15s}
+#demo .row input:focus{border-color:var(--geel);background:#fffbeb}
+#demo .row .r{font-weight:600;font-variant-numeric:tabular-nums;transition:color .3s}
+#demo .row .r.flash,#demo .sum .flash{color:#c98a00}
+#demo .cat .ct{display:flex;justify-content:space-between;background:var(--geel);font-weight:700;font-size:12.5px;padding:8px 12px;font-variant-numeric:tabular-nums}
+#demo .addrow{display:inline-flex;align-items:center;gap:6px;margin:8px 10px;padding:5px 10px;border:1px dashed #ccc;border-radius:6px;background:none;font-size:12px;color:#555;cursor:pointer}
+#demo .addrow:hover{border-color:#999;color:#111}
+#demo .sum{display:grid;gap:6px;margin-top:6px;padding:12px;border-radius:10px;background:#f6f6f6;font-size:14px;font-variant-numeric:tabular-nums}
+#demo .sum div{display:flex;justify-content:space-between}
+#demo .sum .tot{font-family:Manrope,sans-serif;font-weight:800;font-size:19px;padding-top:8px;border-top:1px solid #e2e2e2;margin-top:2px}
+#demo .sheet-note{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:13px;color:var(--mut2)}
+#demo .sheet-note .live{width:8px;height:8px;border-radius:50%;background:oklch(0.75 0.17 150);box-shadow:0 0 0 0 oklch(0.75 0.17 150/.6);animation:puls 1.8s infinite}
+@keyframes puls{70%{box-shadow:0 0 0 8px oklch(0.75 0.17 150/0)}100%{box-shadow:0 0 0 0 oklch(0.75 0.17 150/0)}}
+#demo .checks{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+#demo .checks li{display:grid;grid-template-columns:28px 1fr;gap:12px;align-items:start;font-size:16px;line-height:1.45;color:oklch(0.9 0.01 260)}
+#demo .checks li span{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:oklch(0.62 0.19 255/.16);color:var(--ac2);font-weight:700;font-size:14px}
+#demo .checks small{display:block;color:var(--mut2);font-size:14px;margin-top:2px}
+#demo .time{display:flex;align-items:center;gap:14px;margin-top:26px;padding:18px 20px}
+#demo .time b{white-space:nowrap;font-family:Manrope,sans-serif;font-size:34px;letter-spacing:-.03em;color:#fff;line-height:1}
+#demo .time p{margin:0;color:var(--mut);font-size:14.5px;line-height:1.45}
+@media(max-width:480px){#demo .sheet{padding:14px 10px 12px}#demo .row,#demo .rh{grid-template-columns:1fr 40px 54px 68px;gap:5px;padding:6px 8px;font-size:12px}#demo .row input{padding:6px 4px;font-size:16px;transform:scale(.8);transform-origin:right center;width:125%;margin-left:-25%}#demo .row .oms{white-space:normal;line-height:1.25}#demo .sheet .sh-top span{font-size:9.5px}}
+@media(max-width:480px){#demo .rh{font-size:8.5px;letter-spacing:.05em;padding-top:7px}#demo .row{font-size:11.5px}#demo .cat .ch{font-size:9.5px;padding:8px 10px}#demo .cat .ct{font-size:11px;padding:7px 10px}#demo .addrow{font-size:11px;padding:4px 9px}#demo .sum{font-size:12px;gap:4px;padding:10px 12px}#demo .sum .tot{font-size:14.5px;padding-top:6px}#demo .sheet .sh-top b{font-size:15px}}
+
+</style>
+<script>(function(){
+  var eur = function(n){ return "€ " + n.toLocaleString("nl-NL",{minimumFractionDigits:2,maximumFractionDigits:2}); };
+  function start(){
+  /* ---------- demo specificatie ---------- */
+  var data = [
+    { naam:"Schilderwerk binnen", regels:[ ["Muren en plafonds sauzen (m²)",85,12.5], ["Kozijnen binnen lakken (st)",6,145] ] },
+    { naam:"Schilderwerk buiten", regels:[ ["Kozijnen buiten schilderen (st)",8,210], ["Houtrot herstellen (uur)",4,62.5] ] }
+  ];
+  var extra = [["Voordeur lakken (st)",1,285],["Dakgoot schilderen (m)",12,18.5],["Plinten aflakken (m)",30,6.5]];
+  var catsEl = document.getElementById("cats"); if(!catsEl) return;
+  function render(){
+    catsEl.innerHTML = "";
+    data.forEach(function(c,ci){
+      var d = document.createElement("div"); d.className = "cat";
+      var h = '<div class="ch">'+c.naam+'</div><div class="rh"><span>Omschrijving</span><span>Aantal</span><span>Prijs</span><span>Bedrag</span></div>';
+      c.regels.forEach(function(r,ri){
+        h += '<div class="row"><span class="oms" title="'+r[0]+'">'+r[0]+'</span>'+
+             '<input inputmode="decimal" aria-label="Aantal" data-c="'+ci+'" data-r="'+ri+'" data-k="1" value="'+fmtIn(r[1])+'">'+
+             '<input inputmode="decimal" aria-label="Prijs" data-c="'+ci+'" data-r="'+ri+'" data-k="2" value="'+fmtIn(r[2])+'">'+
+             '<span class="r" id="b'+ci+'_'+ri+'"></span></div>';
+      });
+      h += '<button class="addrow" type="button" data-add="'+ci+'">+ regel toevoegen</button>';
+      h += '<div class="ct"><span>Subtotaal excl. btw</span><span id="t'+ci+'"></span></div>';
+      d.innerHTML = h; catsEl.appendChild(d);
+    });
+    calc(false);
+  }
+  function fmtIn(n){ return String(n).replace(".",","); }
+  function num(v){ var n = parseFloat(String(v).replace(/\./g,"").replace(",",".")); return isFinite(n) ? n : 0; }
+  function flash(el){ el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash"); setTimeout(function(){ el.classList.remove("flash"); },500); }
+  function calc(fx){
+    var ex = 0;
+    data.forEach(function(c,ci){
+      var t = 0;
+      c.regels.forEach(function(r,ri){ var b = r[1]*r[2]; t += b; var el = document.getElementById("b"+ci+"_"+ri); if(el){ el.textContent = eur(b); } });
+      var te = document.getElementById("t"+ci); te.textContent = eur(t); if(fx) flash(te);
+      ex += t;
+    });
+    var btw = Math.round(ex*0.21*100)/100;
+    document.getElementById("sEx").textContent = eur(ex);
+    document.getElementById("sBtw").textContent = eur(btw);
+    var st = document.getElementById("sTot"); st.textContent = eur(ex+btw); if(fx) flash(st);
+  }
+  catsEl.addEventListener("input", function(e){
+    var t = e.target; if(!t.dataset.k) return;
+    data[t.dataset.c].regels[t.dataset.r][t.dataset.k] = num(t.value);
+    var b = document.getElementById("b"+t.dataset.c+"_"+t.dataset.r); calc(true); if(b) flash(b);
+    stopAuto();
+  });
+  catsEl.addEventListener("click", function(e){
+    var a = e.target.closest("[data-add]"); if(!a) return;
+    var c = data[a.dataset.add]; var nw = extra.length ? extra.shift() : ["Nieuwe regel",1,0];
+    c.regels.push(nw.slice()); render(); stopAuto();
+    var inp = catsEl.querySelectorAll('[data-c="'+a.dataset.add+'"][data-k="1"]'); if(inp.length) flash(inp[inp.length-1].parentNode.querySelector(".r"));
+  });
+  render();
+
+  /* auto-demo: typt een paar waarden zodra de specificatie in beeld komt */
+  var autoT = [], autoGestopt = false;
+  function stopAuto(){ autoGestopt = true; autoT.forEach(clearTimeout); autoT = []; }
+  function typ(sel, waarde, start){
+    var inp = catsEl.querySelector(sel); if(!inp) return start;
+    autoT.push(setTimeout(function(){ if(autoGestopt) return; inp.focus({preventScroll:true}); inp.value = ""; }, start));
+    for(var i=0;i<waarde.length;i++){ (function(i){ autoT.push(setTimeout(function(){ if(autoGestopt) return; inp.value = waarde.slice(0,i+1); inp.dispatchEvent(new Event("input",{bubbles:true})); autoGestopt = false; }, start+180+i*170)); })(i); }
+    autoT.push(setTimeout(function(){ if(!autoGestopt) inp.blur(); }, start+260+waarde.length*170));
+    return start+700+waarde.length*170;
+  }
+  function runAuto(){
+    var t = 600;
+    // input-handler roept stopAuto aan; tijdens de demo zetten we dat steeds terug
+    t = typ('[data-c="0"][data-r="0"][data-k="1"]',"120",t);
+    t = typ('[data-c="1"][data-r="0"][data-k="1"]',"10",t);
+  }
+  var demoGezien = false;
+  var sheet = document.getElementById("sheet");
+  if("IntersectionObserver" in window){ new IntersectionObserver(function(es,o){ es.forEach(function(e){ if(e.isIntersecting && !demoGezien){ demoGezien = true; o.disconnect(); runAuto(); } }); },{threshold:.6}).observe(sheet); }
+  }
+  var n=0,t=setInterval(function(){ if(document.getElementById("cats")){ clearInterval(t); start(); } else if(++n>100){ clearInterval(t); } },100);
 })();</script>
 </body></html>
