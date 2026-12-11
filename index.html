@@ -668,6 +668,7 @@ class Component extends DCLogic {
   }
 
   async verstuurNaarMail(data, onderwerp) {
+    try { window.oomLead && window.oomLead(data); } catch (e) {}
     try { fetch("https://sanqgqjfolygzzejbvhq.supabase.co/rest/v1/rpc/oom_nieuwe_aanvraag", { method: "POST", keepalive: true, headers: { "Content-Type": "application/json", "apikey": "sb_publishable_Sasv3oQdP_mEByJ-lf_ekg_Z4nSJrfT" }, body: JSON.stringify({ p: data }) }).catch(() => {}); } catch (e) {}
     const r = await fetch("https://formsubmit.co/ajax/75adb5944910fdf7381301018212e458", {
       method: "POST",
@@ -786,7 +787,7 @@ class Component extends DCLogic {
       nogNietVerzonden: !this.state.verzonden,
       modalVerzonden: this.state.modalVerzonden,
       nietVerzonden: !this.state.modalVerzonden,
-      openForm: (e) => { e && e.preventDefault(); this.setState({ formOpen: true, modalVerzonden: false, velden: {}, modalFout: "" }); },
+      openForm: (e) => { e && e.preventDefault(); try { window.oomStart && window.oomStart(); } catch (x) {} this.setState({ formOpen: true, modalVerzonden: false, velden: {}, modalFout: "" }); },
       sluitForm: () => this.setState({ formOpen: false }),
       stop: (e) => e.stopPropagation(),
       zetVeld: (e) => { const { name, value } = e.target; this.setState(s => ({ velden: { ...s.velden, [name]: value } })); },
@@ -1062,4 +1063,5 @@ class Component extends DCLogic {
     window.addEventListener('scroll',upd,{passive:true}); window.addEventListener('resize',upd); upd();
   }
 })();</script>
+<script src="/assets/meta.js" defer></script>
 </body></html>
